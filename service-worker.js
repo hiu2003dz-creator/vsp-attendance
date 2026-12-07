@@ -1,5 +1,5 @@
 // Mỗi lần cập nhật ứng dụng, tăng số phiên bản này.
-const CACHE_NAME = "vsp-cc-cache-v68";
+const CACHE_NAME = "vsp-cc-cache-v70";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,8 @@ const APP_SHELL = [
   "./firebase-config.js",
   "./firebase-client.js"
 ];
+const SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).href));
+const SHELL_PAGES = new Set(["./", "./index.html"].map(path => new URL(path, self.registration.scope).pathname));
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -53,16 +55,12 @@ function fetchWithTimeout(request, timeoutMs) {
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-  const requestUrl = request.url;
-
-  // API Apps Script luôn đi thẳng ra mạng, không lưu cache.
-  if (
-    new URL(requestUrl).origin !== self.location.origin
-  ) {
-    return;
-  }
-
-  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  const isPage = request.mode === "navigate" && SHELL_PAGES.has(url.pathname);
+  // Only the employee app shell is public/offline. Never cache admin pages,
+  // third-party routes, data requests or arbitrary same-origin responses.
+  if (!isPage && !SHELL_URLS.has(url.href)) return;
 
   event.respondWith((async () => {
     try {
@@ -79,12 +77,7 @@ self.addEventListener("fetch", event => {
         networkResponse.type === "basic"
       ) {
         const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, networkResponse.clone());
-
-        // Lưu thêm bản index ổn định để dùng khi mất mạng.
-        if (request.mode === "navigate" && !new URL(requestUrl).pathname.endsWith("/admin.html")) {
-          await cache.put("./index.html", networkResponse.clone());
-        }
+        await cache.put(isPage ? "./index.html" : request, networkResponse.clone());
       }
 
       return networkResponse;
@@ -92,7 +85,7 @@ self.addEventListener("fetch", event => {
       const cachedResponse = await caches.match(request);
       if (cachedResponse) return cachedResponse;
 
-      if (request.mode === "navigate" && !new URL(requestUrl).pathname.endsWith("/admin.html")) {
+      if (isPage) {
         const cachedIndex = await caches.match("./index.html");
         if (cachedIndex) return cachedIndex;
       }

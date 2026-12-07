@@ -2,9 +2,11 @@
  'use strict';
  const config=window.VSP_FIREBASE_CONFIG,key='VSP_ADMIN_SESSION_'+config.projectId;
  let session=null,refreshing=null,reportUrl=null;const photos=new Map();
- try{session=JSON.parse(sessionStorage.getItem(key)||'null');}catch{}
- function save(value){session=value;sessionStorage.setItem(key,JSON.stringify(value));}
- function signOut(){session=null;sessionStorage.removeItem(key);for(const url of photos.values())URL.revokeObjectURL(url);photos.clear();if(reportUrl)URL.revokeObjectURL(reportUrl);reportUrl=null;}
+ // Older versions wrote administrator refresh tokens to sessionStorage, even
+ // though loading the page always requires a new sign-in.
+ try{sessionStorage.removeItem(key);}catch{}
+ function save(value){session=value;}
+ function signOut(){session=null;for(const url of photos.values())URL.revokeObjectURL(url);photos.clear();if(reportUrl)URL.revokeObjectURL(reportUrl);reportUrl=null;}
  function requestError(message,kind,status,code){const error=new Error(message);error.kind=kind;error.status=status||0;error.code=code||'';return error;}
  async function post(url,data,headers={}){
   let response;
@@ -20,8 +22,8 @@
    if(response.status===429||code==='TOO_MANY_ATTEMPTS_TRY_LATER')throw requestError('Đăng nhập tạm bị giới hạn. Vui lòng chờ ít phút rồi thử lại.','rate-limit',response.status,code);
    throw requestError('Dịch vụ đăng nhập đang gặp lỗi cấu hình hoặc tạm gián đoạn. Vui lòng thử lại sau.','auth-service',response.status,code);
   }
-  if(response.status===401)throw requestError('Phiên quản trị hết hạn. Vui lòng đăng nhập lại.','session',401);
-  if(response.status===403)throw requestError('Tài khoản đã đăng nhập nhưng chưa truy cập được trang quản trị. Vui lòng liên hệ quản lý hệ thống.','permission',403);
+  if(response.status===401){signOut();document.getElementById('admin-login').style.display='flex';throw requestError('Phiên quản trị hết hạn. Vui lòng đăng nhập lại.','session',401);}
+  if(response.status===403){signOut();throw requestError('Tài khoản đã đăng nhập nhưng chưa truy cập được trang quản trị. Vui lòng liên hệ quản lý hệ thống.','permission',403);}
   if(response.status>=500)throw requestError('Máy chủ quản trị tạm chưa xử lý được yêu cầu. Vui lòng thử lại sau.','server',response.status);
   throw requestError(body.msg||'Không xử lý được yêu cầu. Vui lòng kiểm tra thông tin rồi thử lại.','request',response.status);
  }
@@ -48,6 +50,6 @@
   if(['getAdminStats','getAllStaffWithStats','getAllSchedules','getTodayMonitorData','getAdminStaffDetails','getWeeklyMatrix','getLocationsList'].includes(action))return safe(result);
   return result;
  }
- function rpc(success,failure){return new Proxy({}, {get(target,action){if(action==='withSuccessHandler')return handler=>rpc(handler,failure);if(action==='withFailureHandler')return handler=>rpc(success,handler);return (...args)=>{invoke(action,args).then(result=>{if(success)success(result);hydratePhotos();}).catch(error=>{if(failure)failure(error);else window.showToast?.(error.message,'error');document.querySelectorAll('button.loading').forEach(b=>{b.classList.remove('loading');b.innerHTML=b.dataset.tx||b.textContent;});});};}});}
+ function rpc(success,failure){return new Proxy({}, {get(target,action){if(action==='withSuccessHandler')return handler=>rpc(handler,failure);if(action==='withFailureHandler')return handler=>rpc(success,handler);return (...args)=>{invoke(action,args).then(result=>{if(success)success(result);hydratePhotos();}).catch(error=>{if(failure)failure(error);else window.showToast?.(error.message,'error');document.querySelectorAll('button.loading').forEach(b=>{b.classList.remove('loading');b.textContent=b.dataset.tx||b.textContent;});});};}});}
  window.VSPAdmin={rpc:rpc(),signOut,call,photo,hydratePhotos};
 })();

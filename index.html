@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-pI6q80tVHaTpvh9UhImJphrQLx18QM18HDAppTWoWfQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
+<meta name="referrer" content="no-referrer">
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -94,7 +96,7 @@
       <b id="offline-count-text" style="color:#D97706;">Dữ liệu đang được lưu ngoại tuyến.</b><br>
       Vui lòng mở lại App khi có mạng để hệ thống cập nhật lại công nhé!
     </p>
-    <button onclick="document.getElementById('offline-alert-modal').style.display='none'" style="width:100%; padding:14px; background:#F59E0B; color:white; border:none; border-radius:12px; font-weight:bold; font-size:15px; cursor:pointer; box-shadow:0 4px 6px rgba(245, 158, 11, 0.3);">OK, TÔI ĐÃ HIỂU</button>
+    <button data-click="dismiss-offline" style="width:100%; padding:14px; background:#F59E0B; color:white; border:none; border-radius:12px; font-weight:bold; font-size:15px; cursor:pointer; box-shadow:0 4px 6px rgba(245, 158, 11, 0.3);">OK, TÔI ĐÃ HIỂU</button>
   </div>
 </div>
 
@@ -110,7 +112,7 @@
        <h1 style="color:#1e1b4b;font-size:24px;margin:0">CHẤM CÔNG VSP</h1>
        <p style="color:#64748b;margin:5px 0 0 0">Dành cho Nhân viên</p>
     </div>
-    <form onsubmit="event.preventDefault(); login();">
+    <form id="employee-login-form">
         <input id="u" name="username" placeholder="Mã nhân viên (VD: NV01)" autocomplete="username">
         <input id="p" type="password" name="password" placeholder="Mật khẩu" autocomplete="current-password">
         <div class="chk-row"><input type="checkbox" id="chk-save" checked> <label for="chk-save">Ghi nhớ thông tin</label></div>
@@ -119,23 +121,30 @@
   </div>
 </div>
 
-<div id="sc-home" class="screen"><div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0;font-size:22px" id="wc-name">Xin chào...</h2><div style="opacity:0.8;font-size:13px;margin-top:4px" id="wc-date">...</div></div><div onclick="logout()" style="background:rgba(255,255,255,0.2);padding:8px;border-radius:10px;cursor:pointer"><i class="material-icons">logout</i></div></div></div><div style="padding:20px;padding-bottom:80px"><div onclick="promptFreeNote()" style="background:white;border:2px dashed #818CF8;color:#6366F1;padding:15px;border-radius:16px;text-align:center;font-weight:bold;margin-bottom:20px;cursor:pointer;box-shadow:0 4px 10px rgba(99,102,241,0.1)"><i class="material-icons" style="vertical-align:bottom">add_circle</i> CHẤM CÔNG PHÁT SINH</div><div id="offline-readiness" style="display:none;margin:-8px 0 14px 0;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.45;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;text-align:center;">🔄 Đang kiểm tra khả năng chấm công ngoại tuyến...</div><div id="sch-list"><div style="text-align:center;color:#94a3b8;margin-top:50px"><div class="spinner" style="border-top-color:#4f46e5"></div> Đang tải lịch...</div></div></div></div>
+<div id="sc-home" class="screen"><div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0;font-size:22px" id="wc-name">Xin chào...</h2><div style="opacity:0.8;font-size:13px;margin-top:4px" id="wc-date">...</div></div><div data-click="logout" style="background:rgba(255,255,255,0.2);padding:8px;border-radius:10px;cursor:pointer"><i class="material-icons">logout</i></div></div></div><div style="padding:20px;padding-bottom:80px"><div data-click="free-shift" style="background:white;border:2px dashed #818CF8;color:#6366F1;padding:15px;border-radius:16px;text-align:center;font-weight:bold;margin-bottom:20px;cursor:pointer;box-shadow:0 4px 10px rgba(99,102,241,0.1)"><i class="material-icons" style="vertical-align:bottom">add_circle</i> CHẤM CÔNG PHÁT SINH</div><div id="offline-readiness" style="display:none;margin:-8px 0 14px 0;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.45;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;text-align:center;">🔄 Đang kiểm tra khả năng chấm công ngoại tuyến...</div><div id="sch-list"><div style="text-align:center;color:#94a3b8;margin-top:50px"><div class="spinner" style="border-top-color:#4f46e5"></div> Đang tải lịch...</div></div></div></div>
 
-<div id="sc-history" class="screen"><div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Thống kê</h2><select id="hist-month" onchange="loadHist()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.4); background:rgba(0,0,0,0.1); color:white; font-weight:bold; outline:none; appearance:none; cursor:pointer;"><option value="" style="color:#333">Đang tải...</option></select></div></div><div style="padding:20px"><div style="display:flex;gap:15px;margin-bottom:15px"><div class="card-stat" style="flex:1;background:#ecfdf5;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#059669" id="st-single">0</div><div style="font-size:11px;font-weight:bold;color:#10b981">CA ĐƠN</div></div><div class="card-stat" style="flex:1;background:#fff7ed;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#ea580c" id="st-double">0</div><div style="font-size:11px;font-weight:bold;color:#f97316">CA ĐÔI</div></div></div><div onclick="showAssignedDetails()" style="background:#eef2ff;padding:12px;border-radius:12px;text-align:center;font-size:13px;color:#4f46e5;margin-bottom:15px;cursor:pointer;font-weight:bold;border:1px solid #c7d2fe;display:flex;align-items:center;justify-content:center;gap:5px"><i class="material-icons" style="font-size:16px">calendar_month</i> Xem lịch được phân công</div><div style="background:#f1f5f9;padding:10px;border-radius:12px;text-align:center;font-size:13px;color:#64748b;margin-bottom:20px">Tổng số ca đã hoàn thành: <b style="color:#333" id="st-total-done">0</b></div><h3 style="margin:0 0 15px 0;color:#334155">Nhật ký chấm công</h3><div id="hist-list"></div></div></div>
+<div id="sc-history" class="screen"><div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Thống kê</h2><select id="hist-month"  style="padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.4); background:rgba(0,0,0,0.1); color:white; font-weight:bold; outline:none; appearance:none; cursor:pointer;"><option value="" style="color:#333">Đang tải...</option></select></div></div><div style="padding:20px"><div style="display:flex;gap:15px;margin-bottom:15px"><div class="card-stat" style="flex:1;background:#ecfdf5;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#059669" id="st-single">0</div><div style="font-size:11px;font-weight:bold;color:#10b981">CA ĐƠN</div></div><div class="card-stat" style="flex:1;background:#fff7ed;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#ea580c" id="st-double">0</div><div style="font-size:11px;font-weight:bold;color:#f97316">CA ĐÔI</div></div></div><div data-click="assigned" style="background:#eef2ff;padding:12px;border-radius:12px;text-align:center;font-size:13px;color:#4f46e5;margin-bottom:15px;cursor:pointer;font-weight:bold;border:1px solid #c7d2fe;display:flex;align-items:center;justify-content:center;gap:5px"><i class="material-icons" style="font-size:16px">calendar_month</i> Xem lịch được phân công</div><div style="background:#f1f5f9;padding:10px;border-radius:12px;text-align:center;font-size:13px;color:#64748b;margin-bottom:20px">Tổng số ca đã hoàn thành: <b style="color:#333" id="st-total-done">0</b></div><h3 style="margin:0 0 15px 0;color:#334155">Nhật ký chấm công</h3><div id="hist-list"></div></div></div>
 
-<div id="sc-profile" class="screen"><div style="text-align:center;padding:50px 20px"><div style="position:relative;display:inline-block"><img id="pf-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 20px rgba(0,0,0,0.1);background:#e2e8f0"></div><h2 id="pf-name" style="margin:15px 0 5px 0;color:#1e293b">...</h2><div id="pf-code" style="color:#64748b;font-weight:500">...</div><div style="margin-top:40px;text-align:left"><div style="padding:15px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px rgba(0,0,0,0.05)"><i class="material-icons" style="color:#64748b">info</i> <span>Phiên bản: PWA v60.0 (Safe Offline)</span></div><button class="btn" style="background:#fee2e2;color:#ef4444;margin-top:20px" onclick="logout()">Đăng xuất tài khoản</button></div></div></div>
+<div id="sc-profile" class="screen"><div style="text-align:center;padding:50px 20px"><div style="position:relative;display:inline-block"><img id="pf-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 20px rgba(0,0,0,0.1);background:#e2e8f0"></div><h2 id="pf-name" style="margin:15px 0 5px 0;color:#1e293b">...</h2><div id="pf-code" style="color:#64748b;font-weight:500">...</div><div style="margin-top:40px;text-align:left"><div style="padding:15px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px rgba(0,0,0,0.05)"><i class="material-icons" style="color:#64748b">info</i> <span>Phiên bản: PWA v60.0 (Safe Offline)</span></div><button class="btn" style="background:#fee2e2;color:#ef4444;margin-top:20px" data-click="logout">Đăng xuất tài khoản</button></div></div></div>
 
 <div id="cam-screen" style="position:fixed; inset:0; background:black; z-index:99999; display:none; flex-direction:column;">
-  <div style="position:absolute;top:50px;left:0;width:100%;text-align:center;z-index:10"><span id="gps-txt" style="background:rgba(0,0,0,0.6);color:white;padding:5px 12px;border-radius:20px;font-size:12px">Đang khởi động...</span></div>
+  <div style="position:absolute;top:50px;left:0;width:100%;text-align:center;z-index:10;padding:0 16px">
+    <div id="gps-txt" role="status" style="color:white;font-size:14px;line-height:1.5">Đang khởi động...</div>
+    <button id="gps-retry" type="button" class="btn" style="display:none;width:auto;margin:12px auto">Thử định vị lại</button>
+  </div>
   <video id="video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; background: #000; display:none;"></video>
+  <button id="gps-cancel" type="button" style="position:absolute;bottom:45px;left:30px;color:white;background:none;border:0;padding:12px;cursor:pointer">Hủy</button>
+  <button id="native-cam-button" type="button" aria-label="Chụp ảnh chấm công" style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:white;border:0;display:none;place-items:center;cursor:pointer">
+    <i class="material-icons" style="color:#4f46e5;font-size:30px">camera_alt</i>
+  </button>
 </div>
 
-<div id="detail-modal" style="display:none"><div class="modal-content"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px;margin-bottom:15px"><h3 id="dm-title" style="margin:0;color:#1e293b">Chi tiết</h3><button onclick="document.getElementById('detail-modal').style.display='none'" style="border:none;background:none;font-size:24px;cursor:pointer">✕</button></div><div id="dm-content" style="max-height:400px;overflow-y:auto">Đang tải...</div></div></div>
+<div id="detail-modal" style="display:none"><div class="modal-content"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px;margin-bottom:15px"><h3 id="dm-title" style="margin:0;color:#1e293b">Chi tiết</h3><button data-click="close-detail" style="border:none;background:none;font-size:24px;cursor:pointer">✕</button></div><div id="dm-content" style="max-height:400px;overflow-y:auto">Đang tải...</div></div></div>
 
-<div id="nav" class="btm-nav" style="display:none"><div class="nav-item active" onclick="go('home')"><i class="material-icons">home_filled</i><span>Trang chủ</span></div><div class="nav-item" onclick="go('history')"><i class="material-icons">history</i><span>Lịch sử</span></div><div class="nav-item" onclick="go('profile')"><i class="material-icons">person</i><span>Tài khoản</span></div></div>
+<div id="nav" class="btm-nav" style="display:none"><div class="nav-item active" data-click="home"><i class="material-icons">home_filled</i><span>Trang chủ</span></div><div class="nav-item" data-click="history"><i class="material-icons">history</i><span>Lịch sử</span></div><div class="nav-item" data-click="profile"><i class="material-icons">person</i><span>Tài khoản</span></div></div>
 <div id="toast-container"></div>
 
-<input type="file" id="native-cam" accept="image/*" capture="user" style="display:none" onchange="processNativePhoto(event)">
+<input type="file" id="native-cam" accept="image/*" capture="user" style="display:none" >
 
 <script src="firebase-config.js"></script>
 <script src="firebase-client.js"></script>
@@ -1009,7 +1018,7 @@ async function restoreRememberedLegacyLogin() {
 
 function showToast(msg){ var d=document.createElement('div'); d.className='toast'; d.setAttribute('role','status'); var icon=document.createElement('i'); icon.className='material-icons'; icon.textContent='info'; d.appendChild(icon); d.appendChild(document.createTextNode(String(msg))); document.getElementById('toast-container').appendChild(d); setTimeout(()=>d.remove(),4000); }
 function startLoad(id){ var b=document.getElementById(id); if(b){b.dataset.tx=b.innerText; b.innerHTML='<div class="spinner"></div>'; b.classList.add('loading'); b.disabled=true; b.setAttribute('aria-busy','true');} }
-function stopLoad(id){ var b=document.getElementById(id); if(b){b.innerHTML=b.dataset.tx; b.classList.remove('loading'); b.disabled=false; b.removeAttribute('aria-busy');} }
+function stopLoad(id){ var b=document.getElementById(id); if(b){b.textContent=b.dataset.tx; b.classList.remove('loading'); b.disabled=false; b.removeAttribute('aria-busy');} }
 
 function login(){
   if (document.getElementById('btn-login').disabled) return;
@@ -1587,6 +1596,11 @@ function renderSch(list) {
     var encodedDate =
       encodeActionValue(item.date);
 
+    function checkInAttributes(type) {
+      const args = [encodedCa, encodedLocation, encodedStart, encodedEnd, type, encodedKey, encodedDate];
+      return 'data-checkin="' + args.join('|') + '"';
+    }
+
     if (item.status === "WORKING") {
       cardClass = item.isToday
         ? "working"
@@ -1616,19 +1630,7 @@ function renderSch(list) {
         if (workedMinutes >= 40) {
           exitButton =
             '<button class="btn" style="width:auto;padding:8px 16px;font-size:12px;background:#F59E0B" ' +
-            "onclick=\"preCheckEncoded('" +
-            encodedCa +
-            "','" +
-            encodedLocation +
-            "','" +
-            encodedStart +
-            "','" +
-            encodedEnd +
-            "','RA','" +
-            encodedKey +
-            "',this,'" +
-            encodedDate +
-            "')\">RA CA</button>";
+            checkInAttributes('RA') + '>RA CA</button>';
         } else {
           var remaining =
             Math.max(
@@ -1648,13 +1650,7 @@ function renderSch(list) {
         buttonHtml =
           '<div style="display:flex;gap:10px;justify-content:flex-end;align-items:center">' +
           '<button class="btn" style="width:auto;padding:8px 12px;font-size:11px;background:#64748b;color:white" ' +
-          "onclick=\"cancelCurrentShiftEncoded('" +
-          encodedCa +
-          "','" +
-          encodedKey +
-          "','" +
-          encodedDate +
-          "')\">HỦY</button>" +
+          'data-cancel-shift="' + [encodedCa, encodedKey, encodedDate].join('|') + '">HỦY</button>' +
           exitButton +
           "</div>";
       }
@@ -1683,19 +1679,7 @@ function renderSch(list) {
       ) {
         buttonHtml =
           '<button class="btn" style="width:auto;padding:8px 16px;font-size:12px;background:#2563EB" ' +
-          "onclick=\"preCheckEncoded('" +
-          encodedCa +
-          "','" +
-          encodedLocation +
-          "','" +
-          encodedStart +
-          "','" +
-          encodedEnd +
-          "','VÀO','" +
-          encodedKey +
-          "',this,'" +
-          encodedDate +
-          "')\">VÀO CA</button>";
+          checkInAttributes('VÀO') + '>VÀO CA</button>';
       } else if (
         minutesToStart <= 60
       ) {
@@ -1704,19 +1688,7 @@ function renderSch(list) {
           '<div class="status-badge" style="color:#64748b;background:#f1f5f9;font-size:11px;padding:4px 8px;border-radius:12px;font-weight:bold">' +
           '<i class="material-icons" style="font-size:11px;vertical-align:middle">update</i> Chuẩn bị</div>' +
           '<button class="btn" style="width:auto;padding:8px 14px;font-size:12px;background:#06b6d4;color:white" ' +
-          "onclick=\"preCheckEncoded('" +
-          encodedCa +
-          "','" +
-          encodedLocation +
-          "','" +
-          encodedStart +
-          "','" +
-          encodedEnd +
-          "','VÀO','" +
-          encodedKey +
-          "',this,'" +
-          encodedDate +
-          "')\">VÀO SỚM</button></div>";
+          checkInAttributes('VÀO') + '>VÀO SỚM</button></div>';
       } else {
         buttonHtml =
           '<button class="btn" style="background:#e2e8f0;color:#94a3b8;font-size:11px;padding:6px 12px;width:auto" disabled>⏳ SẮP ĐẾN</button>';
@@ -2045,39 +2017,130 @@ function promptFreeNote() {
   );
 }
 
-function openCamUI() {
-  const gpsTxt = document.getElementById('gps-txt');
-  document.getElementById('cam-screen').style.display = 'flex';
-  document.getElementById('video').style.display = 'none';
-  document.querySelectorAll('.cam-controls').forEach(el => el.style.display = 'none');
+const GPS_MAX_ACCURACY_M = 50;
+const GPS_FIX_MAX_AGE_MS = 45000;
+let activeGpsCapture = null;
 
-  gpsTxt.innerText = "📍 Đang lấy tọa độ GPS...";
-  navigator.geolocation.getCurrentPosition(
-    p => {
-      LOC = { lat: p.coords.latitude, lng: p.coords.longitude };
-      gpsTxt.innerText = "✅ GPS OK (Hãy bấm chụp ảnh)";
-      let nativeCamLabel = document.getElementById('native-cam-label');
-      if (!nativeCamLabel) {
-         nativeCamLabel = document.createElement('label'); nativeCamLabel.id = 'native-cam-label'; nativeCamLabel.setAttribute('for', 'native-cam');
-         nativeCamLabel.style.position = 'absolute'; nativeCamLabel.style.bottom = '30px'; nativeCamLabel.style.left = '50%'; nativeCamLabel.style.transform = 'translateX(-50%)'; nativeCamLabel.style.width = '70px'; nativeCamLabel.style.height = '70px'; nativeCamLabel.style.borderRadius = '50%'; nativeCamLabel.style.backgroundColor = 'white'; nativeCamLabel.style.border = '4px solid rgba(255,255,255,0.3)'; nativeCamLabel.style.cursor = 'pointer'; nativeCamLabel.style.display = 'flex'; nativeCamLabel.style.alignItems = 'center'; nativeCamLabel.style.justifyContent = 'center'; nativeCamLabel.style.zIndex = '1000';
-         nativeCamLabel.innerHTML = '<i class="material-icons" style="color: #4f46e5; font-size: 30px;">camera_alt</i>';
-         let btnHuy = document.createElement('div'); btnHuy.innerText = 'Hủy'; btnHuy.style.color = 'white'; btnHuy.style.position = 'absolute'; btnHuy.style.bottom = '55px'; btnHuy.style.left = '30px'; btnHuy.style.fontWeight = 'bold'; btnHuy.style.cursor = 'pointer'; btnHuy.onclick = closeCam;
-         document.getElementById('cam-screen').appendChild(btnHuy); document.getElementById('cam-screen').appendChild(nativeCamLabel);
-      }
-      nativeCamLabel.style.display = 'flex';
-    },
-    e => { alert("Bạn chưa bật định vị! Hãy vào Cài đặt máy > Quyền riêng tư > Dịch vụ định vị > Bật Safari."); closeCam(); },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-  );
+function gpsPermissionHelp() {
+  const apple = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (apple) return 'Trên iPhone/iPad: bật Dịch vụ định vị và Vị trí chính xác cho Safari hoặc trình duyệt đang dùng. Cho phép trang web truy cập vị trí.';
+  if (/Android/i.test(navigator.userAgent)) {
+    return 'Trên Android: bật Vị trí, cấp quyền Vị trí chính xác cho Chrome hoặc trình duyệt đang dùng, rồi cho phép vị trí của trang web.';
+  }
+  return 'Hãy cho phép trang web truy cập vị trí trong cài đặt trình duyệt.';
 }
 
-function closeCam(keepLocked) {
-  document.getElementById("cam-screen").style.display = "none";
+function gpsSeparationMeters(a, b) {
+  const radians = Math.PI / 180;
+  const lat = (b.lat - a.lat) * radians;
+  const lng = (b.lng - a.lng) * radians;
+  const h = Math.sin(lat / 2) ** 2 + Math.cos(a.lat * radians) * Math.cos(b.lat * radians) * Math.sin(lng / 2) ** 2;
+  return 12742000 * Math.asin(Math.sqrt(Math.min(1, h)));
+}
 
-  var nativeCamLabel = document.getElementById("native-cam-label");
-  if (nativeCamLabel) {
-    nativeCamLabel.style.display = "none";
+function captureAttendanceGps(signal, onAccuracy) {
+  if (!window.isSecureContext || !navigator.geolocation) {
+    return Promise.reject(new Error('Không thể lấy vị trí ở đây. Hãy mở ứng dụng qua HTTPS trong Safari hoặc Chrome.'));
   }
+  return new Promise((resolve, reject) => {
+    const geolocation = navigator.geolocation;
+    const startedAt = Date.now();
+    let watchId;
+    let ended = false;
+    let observed = 0;
+    let lastFix = null;
+    const cancel = () => finish(new Error('Đã hủy lấy vị trí.'));
+    const timeout = setTimeout(() => {
+      if (observed === 1 && lastFix.accuracyM <= 20) {
+        finish(null, { ...lastFix, samples: 1 });
+      } else {
+        finish(new Error('GPS chưa đủ ổn định. Bật Vị trí chính xác, di chuyển tới nơi thoáng rồi thử lại.'));
+      }
+    }, 18000);
+
+    function finish(error, fix) {
+      if (ended) return;
+      ended = true;
+      clearTimeout(timeout);
+      if (watchId !== undefined) geolocation.clearWatch(watchId);
+      signal.removeEventListener('abort', cancel);
+      if (error) reject(error);
+      else resolve(fix);
+    }
+
+    if (signal.aborted) return cancel();
+    signal.addEventListener('abort', cancel, { once: true });
+    try {
+      watchId = geolocation.watchPosition(position => {
+        if (ended) return;
+        const { latitude: lat, longitude: lng, accuracy: accuracyM } = position.coords;
+        const capturedAtMs = Math.floor(position.timestamp);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 ||
+            (lat === 0 && lng === 0) || !Number.isFinite(accuracyM) || accuracyM <= 0 ||
+            !Number.isSafeInteger(capturedAtMs) || capturedAtMs < startedAt - 2000 || capturedAtMs > Date.now()) return;
+        onAccuracy?.(accuracyM);
+        if (accuracyM > GPS_MAX_ACCURACY_M || (lastFix && capturedAtMs <= lastFix.capturedAtMs)) return;
+        const fix = { lat, lng, accuracyM, capturedAtMs };
+        observed++;
+        if (lastFix && gpsSeparationMeters(lastFix, fix) <= Math.max(lastFix.accuracyM, accuracyM)) {
+          const preferred = lastFix.accuracyM < accuracyM ? lastFix : fix;
+          finish(null, { ...preferred, samples: 2 });
+        }
+        lastFix = fix;
+      }, error => {
+        if (error.code === 1) finish(new Error(gpsPermissionHelp()));
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+      if (ended) geolocation.clearWatch(watchId);
+    } catch {
+      finish(new Error(gpsPermissionHelp()));
+    }
+  });
+}
+
+async function openCamUI() {
+  activeGpsCapture?.abort();
+  const capture = new AbortController();
+  activeGpsCapture = capture;
+  LOC = null;
+  const gpsTxt = document.getElementById('gps-txt');
+  const retryButton = document.getElementById('gps-retry');
+  const cameraButton = document.getElementById('native-cam-button');
+  document.getElementById('cam-screen').style.display = 'flex';
+  cameraButton.style.display = 'none';
+  retryButton.style.display = 'none';
+  gpsTxt.textContent = 'Đang lấy vị trí chính xác…';
+  try {
+    const fix = await captureAttendanceGps(capture.signal, accuracy => {
+      gpsTxt.textContent = 'Đang ổn định GPS… Sai số ước tính ±' + Math.ceil(accuracy) + ' m';
+    });
+    if (activeGpsCapture !== capture) return;
+    LOC = fix;
+    gpsTxt.textContent = 'Đã lấy GPS, sai số ước tính ±' + Math.ceil(fix.accuracyM) + ' m. Hãy chụp ảnh.';
+    cameraButton.style.display = 'grid';
+  } catch (error) {
+    if (activeGpsCapture !== capture) return;
+    gpsTxt.textContent = error.message;
+    retryButton.style.display = 'block';
+  }
+}
+
+document.getElementById('gps-retry').addEventListener('click', openCamUI);
+document.getElementById('gps-cancel').addEventListener('click', () => closeCam(false));
+document.getElementById('native-cam').addEventListener('change', processNativePhoto);
+document.getElementById('native-cam-button').addEventListener('click', () => {
+  if (!LOC || Date.now() - LOC.capturedAtMs >= GPS_FIX_MAX_AGE_MS) {
+    openCamUI();
+    return;
+  }
+  document.getElementById('native-cam').click();
+});
+
+function closeCam(keepLocked) {
+  activeGpsCapture?.abort();
+  activeGpsCapture = null;
+  LOC = null;
+  document.getElementById("cam-screen").style.display = "none";
 
   /*
    * keepLocked = true: đã có ảnh và đang xử lý/gửi dữ liệu.
@@ -2100,15 +2163,14 @@ async function processNativePhoto(event) {
     return;
   }
 
+  let fix = LOC;
+  const employee = USER;
   closeCam(true);
   var loader = document.getElementById("smooth-loader");
   if (loader) {
     loader.style.display = "flex";
     setTimeout(function() { loader.style.opacity = "1"; }, 10);
   }
-  var cameraLabel = document.getElementById("native-cam-label");
-  if (cameraLabel) cameraLabel.style.display = "none";
-
   function resetLoader(messageHtml, waitTime) {
     if (!loader) return;
     loader.innerHTML = messageHtml;
@@ -2142,11 +2204,12 @@ async function processNativePhoto(event) {
     var compressed = await compressImageForOffline(image);
     try { URL.revokeObjectURL(imageUrl); } catch (error) {}
 
-    if (!LOC || !Number.isFinite(Number(LOC.lat)) || !Number.isFinite(Number(LOC.lng))) {
-      throw new Error("Không có tọa độ GPS hợp lệ. Vui lòng bật định vị và thử lại.");
-    }
-
     await ensureOfflineStorageCapacity(compressed.bytes + 96 * 1024);
+    if (!fix || Date.now() - fix.capturedAtMs >= GPS_FIX_MAX_AGE_MS) {
+      setLoaderText('Đang lấy lại GPS vì tọa độ trước khi chụp đã cũ…');
+      fix = await captureAttendanceGps(new AbortController().signal);
+    }
+    if (!employee || USER !== employee) throw new Error('Tài khoản đã thay đổi. Hãy chấm lại.');
     lockCurrentActionBox(CUR_TYPE === "VÀO" ? "Đang vào ca..." : "Đang ra ca...");
 
     var exactTime = Date.now();
@@ -2160,8 +2223,9 @@ async function processNativePhoto(event) {
       tenNV: USER.name,
       ca: CUR_CA,
       loai: CUR_TYPE,
-      lat: Number(LOC.lat),
-      lng: Number(LOC.lng),
+      lat: fix.lat,
+      lng: fix.lng,
+      gpsFix: { accuracyM: fix.accuracyM, capturedAtMs: fix.capturedAtMs, samples: fix.samples },
       imgBase64: compressed.base64,
       imageBytes: compressed.bytes,
       locN: CUR_LOC,
@@ -2186,7 +2250,7 @@ async function processNativePhoto(event) {
     IS_SUBMITTING = false;
     resetLoader(
       '<div style="transform:scale(0);animation:popIn .4s forwards"><i class="material-icons" style="font-size:70px;color:#10b981">check_circle</i></div>' +
-      '<div style="margin-top:12px;font-weight:900;color:#10b981;font-size:18px">✅ ĐÃ GHI NHẬN</div>',
+      '<div style="margin-top:12px;font-weight:900;color:#166534;font-size:18px">Đã lưu trên máy · Chờ xác nhận</div>',
       600
     );
 
@@ -2203,7 +2267,7 @@ async function processNativePhoto(event) {
       '<div style="margin-top:10px;color:#b91c1c;font-weight:bold;padding:0 20px">DỮ LIỆU CHƯA ĐƯỢC GHI NHẬN<br><small>' + escapeHtml(error.message || String(error)) + '</small></div>',
       2800
     );
-    showToast("❌ Chưa lưu được dữ liệu. Vui lòng bật mạng hoặc giải phóng bộ nhớ rồi thử lại.");
+    showToast("❌ " + (error.message || "Chưa lưu được dữ liệu. Vui lòng thử lại."));
     OFFLINE_HEALTH_CACHE = null;
     updateOfflineReadiness(true);
   } finally {
@@ -2268,10 +2332,10 @@ async function loadHist(){
                 if(offLogs.length > 0) {
                     let offH = '<div style="color:#b45309; background:#fffbeb; border:1px dashed #f59e0b; padding:12px; border-radius:8px; margin-bottom:15px; font-size:13px; font-weight:bold; text-align:center;">' + 
            '⚠️ Có ' + offLogs.length + ' ca ngoại tuyến chưa đồng bộ:<br>' + 
-           '<button onclick="syncOfflineData()" style="margin-top:10px; width:100%; padding:8px 0; background:#f59e0b; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; box-shadow:0 2px 4px rgba(245, 158, 11, 0.3);">' + 
+           '<button data-click="sync" style="margin-top:10px; width:100%; padding:8px 0; background:#f59e0b; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; box-shadow:0 2px 4px rgba(245, 158, 11, 0.3);">' +
            '<i class="material-icons" style="font-size:16px; vertical-align:middle;">sync</i> BẤM VÀO ĐÂY ĐỂ ĐỒNG BỘ LÊN MẠNG</button></div>';
                     offLogs.forEach(l => { 
-                        offH+=`<div class="ca-card" style="padding:12px;margin-bottom:8px;border-left:4px solid #f59e0b"><div style="display:flex;justify-content:space-between"><span style="font-weight:bold">${l.ca} <span style="font-weight:normal;font-size:12px">(${l.loai})</span></span><span style="font-size:12px;font-weight:bold;color:#f59e0b">Ngoại tuyến</span></div><div style="font-size:11px;color:#f59e0b;margin-top:2px">Dữ liệu đã lưu an toàn vào máy...</div></div>`; 
+                        offH+=`<div class="ca-card" style="padding:12px;margin-bottom:8px;border-left:4px solid #f59e0b"><div style="display:flex;justify-content:space-between"><span style="font-weight:bold">${escapeHtml(l.ca)} <span style="font-weight:normal;font-size:12px">(${escapeHtml(l.loai)})</span></span><span style="font-size:12px;font-weight:bold;color:#f59e0b">Ngoại tuyến</span></div><div style="font-size:11px;color:#f59e0b;margin-top:2px">Dữ liệu đã lưu an toàn vào máy...</div></div>`;
                     });
                     
                     if(cachedHist) {
@@ -2299,8 +2363,8 @@ function showAssignedDetails() {
     callAPI('getMonthlyAssignedDetails', {maNV: USER.id, targetMonth: mStr}).then(l => { 
         if(l.length == 0) { document.getElementById('dm-content').innerHTML='<div style="text-align:center;padding:20px;color:#999">Chưa có lịch</div>'; return; }
         var locs = []; l.forEach(r => { if(r.loc && !locs.includes(r.loc)) locs.push(r.loc); });
-        var h = `<div style="background:#f8fafc; padding:15px; border-radius:12px; margin-bottom:15px; border:1px solid #e2e8f0;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><span style="color:#64748b; font-size:13px; font-weight:bold;">Tổng số ca được giao:</span><span style="color:#ef4444; font-size:18px; font-weight:900;">${l.length} <span style="font-size:12px;color:#64748b;font-weight:normal">ca</span></span></div><div style="color:#64748b; font-size:13px; font-weight:bold; margin-bottom:4px;">Các địa điểm làm việc:</div><div style="font-size:13px; color:#3b82f6; font-weight:500; line-height:1.5;">📍 ${locs.length > 0 ? locs.join('<br>📍 ') : 'Chưa cập nhật'}</div></div>`; 
-        l.forEach(r => { h += `<div class="list-item"><b>${r.ca}</b><br><small>${r.ngay} | ${r.gio}</small><br><span style="font-size:11px;color:#666">📍 ${r.loc}</span></div>`; }); 
+        var h = `<div style="background:#f8fafc; padding:15px; border-radius:12px; margin-bottom:15px; border:1px solid #e2e8f0;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><span style="color:#64748b; font-size:13px; font-weight:bold;">Tổng số ca được giao:</span><span style="color:#ef4444; font-size:18px; font-weight:900;">${l.length} <span style="font-size:12px;color:#64748b;font-weight:normal">ca</span></span></div><div style="color:#64748b; font-size:13px; font-weight:bold; margin-bottom:4px;">Các địa điểm làm việc:</div><div style="font-size:13px; color:#3b82f6; font-weight:500; line-height:1.5;">📍 ${locs.length > 0 ? locs.map(escapeHtml).join('<br>📍 ') : 'Chưa cập nhật'}</div></div>`;
+        l.forEach(r => { h += `<div class="list-item"><b>${escapeHtml(r.ca)}</b><br><small>${escapeHtml(r.ngay)} | ${escapeHtml(r.gio)}</small><br><span style="font-size:11px;color:#666">📍 ${escapeHtml(r.loc)}</span></div>`; });
         document.getElementById('dm-content').innerHTML = h; 
     }); 
 }
@@ -2320,7 +2384,7 @@ function openCam(mode){ MODE=mode; openCamUI(); }
 
 
 
-function viewStatDetail(title, list){ var modal = document.getElementById('detail-modal'); modal.style.display = 'flex'; document.getElementById('dm-title').innerText = title; var content = document.getElementById('dm-content'); if(!list || list.length == 0){ content.innerHTML = '<div style="padding:30px;text-align:center;color:#94a3b8">Không có dữ liệu.</div>'; } else { var h = ''; list.forEach(item => { h += `<div class="list-item" style="display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px solid #f1f5f9"><div style="background:#ecfdf5;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#10b981"><i class="material-icons" style="font-size:18px">check_circle</i></div><div style="font-weight:500;color:#334155;font-size:14px">${item}</div></div>`; }); content.innerHTML = h; } }
+function viewStatDetail(title, list){ var modal = document.getElementById('detail-modal'); modal.style.display = 'flex'; document.getElementById('dm-title').innerText = title; var content = document.getElementById('dm-content'); if(!list || list.length == 0){ content.innerHTML = '<div style="padding:30px;text-align:center;color:#94a3b8">Không có dữ liệu.</div>'; } else { var h = ''; list.forEach(item => { h += `<div class="list-item" style="display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px solid #f1f5f9"><div style="background:#ecfdf5;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#10b981"><i class="material-icons" style="font-size:18px">check_circle</i></div><div style="font-weight:500;color:#334155;font-size:14px">${escapeHtml(item)}</div></div>`; }); content.innerHTML = h; } }
 
 // ==========================================================
 function initDB(forceReconnect) {
@@ -2499,6 +2563,7 @@ async function syncOfflineData() {
 
     showToast("🔄 Đang đồng bộ " + combined.length + " lượt...");
     var successCount = 0;
+    var rejectedCount = 0;
     var alerts = [];
 
     for (var index = 0; index < combined.length; index++) {
@@ -2525,6 +2590,7 @@ async function syncOfflineData() {
 
           // Server đã nhận và trả lời: không giữ yêu cầu lỗi để gửi vô hạn.
           await deleteQueueItem(item);
+          rejectedCount++;
           showToast("⚠️ Đã loại một lượt bị server từ chối: " + errorMessage);
           continue;
         }
@@ -2546,8 +2612,8 @@ async function syncOfflineData() {
       if (alerts.length > 0) {
         setTimeout(function() { alert("THÔNG BÁO SAU ĐỒNG BỘ:\n\n" + alerts.join("\n")); }, 500);
       }
-      setTimeout(function() { loadData(true); }, 600);
     }
+    if (successCount || rejectedCount) setTimeout(function() { loadData(true); }, 600);
   } catch (error) {
     console.error("Lỗi đồng bộ offline:", error);
   } finally {
@@ -2555,35 +2621,76 @@ async function syncOfflineData() {
     updateOfflineReadiness();
   }
 }
+document.getElementById('employee-login-form').addEventListener('submit', event => {
+  event.preventDefault();
+  login();
+});
+document.getElementById('hist-month').addEventListener('change', loadHist);
+const employeeClicks = new Map([
+  ['dismiss-offline', () => { document.getElementById('offline-alert-modal').style.display = 'none'; }],
+  ['close-detail', () => { document.getElementById('detail-modal').style.display = 'none'; }],
+  ['logout', logout], ['free-shift', promptFreeNote], ['assigned', showAssignedDetails],
+  ['home', () => go('home')], ['history', () => go('history')], ['profile', () => go('profile')],
+  ['sync', syncOfflineData],
+]);
+document.addEventListener('click', event => {
+  const control = event.target.closest('[data-click], [data-checkin], [data-cancel-shift]');
+  if (!control || control.disabled) return;
+  const { checkin, cancelShift, click } = control.dataset;
+  if (checkin) {
+    const [ca, loc, start, end, type, key, date] = checkin.split('|');
+    preCheckEncoded(ca, loc, start, end, type, key, control, date);
+  } else if (cancelShift) {
+    cancelCurrentShiftEncoded(...cancelShift.split('|'));
+  } else {
+    employeeClicks.get(click)?.();
+  }
+});
+
 if ("serviceWorker" in navigator) {
-  // Ghi nhận trang đã có worker điều khiển hay chưa để tránh reload ở lần cài đầu.
-  var hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
-  var serviceWorkerReloaded = false;
+  let hasController = Boolean(navigator.serviceWorker.controller);
+  let updatePending = false;
+  let reloadTimer;
 
-  navigator.serviceWorker.addEventListener("controllerchange", function() {
-    if (!hadServiceWorkerController || serviceWorkerReloaded) return;
-
-    serviceWorkerReloaded = true;
-
-    // Không reload giữa lúc giáo viên đang chụp/gửi chấm công.
-    if (IS_SUBMITTING) {
-      showToast("🔄 Có phiên bản mới. Hãy đóng và mở lại ứng dụng sau khi hoàn tất chấm công.");
+  function reloadWhenIdle() {
+    clearTimeout(reloadTimer);
+    if (!updatePending || document.hidden) return;
+    // Chờ cả ảnh và lượt chấm công đang đồng bộ ghi xong trước khi đổi bản.
+    const signingIn = document.getElementById('btn-login').disabled || document.activeElement?.id === 'p';
+    if (IS_SUBMITTING || SYNCING || signingIn) {
+      reloadTimer = setTimeout(reloadWhenIdle, 1500);
       return;
     }
-
+    updatePending = false;
     window.location.reload();
-  });
+  }
 
-  window.addEventListener("load", function() {
-    navigator.serviceWorker
-      .register("./service-worker.js?v=66", { updateViaCache: "none" })
-      .then(function(registration) {
-        // Chủ động kiểm tra service worker mới mỗi lần mở ứng dụng.
-        registration.update();
-      })
-      .catch(function(error) {
-        console.error("Service Worker lỗi:", error);
-      });
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hasController) {
+      hasController = true;
+      return;
+    }
+    updatePending = true;
+    reloadWhenIdle();
+  });
+  document.addEventListener('visibilitychange', reloadWhenIdle);
+
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./service-worker.js?v=70", { updateViaCache: "none" });
+      let lastCheck = 0;
+      function checkForUpdate() {
+        if (document.hidden || !navigator.onLine || Date.now() - lastCheck < 60000) return;
+        lastCheck = Date.now();
+        registration.update().catch(() => {}); // Mạng yếu: thử lại khi mở trang hoặc có mạng.
+      }
+      checkForUpdate();
+      document.addEventListener('visibilitychange', checkForUpdate);
+      window.addEventListener('online', checkForUpdate);
+      setInterval(checkForUpdate, 5 * 60000);
+    } catch (error) {
+      console.error("Service Worker lỗi:", error);
+    }
   });
 }
 </script>

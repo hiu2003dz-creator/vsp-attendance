@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-XLl5Q4rN4ALegXgYQLPvapZMB1v60rGX4Xt3inWP6b8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
+<meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <script src="./firebase-config.js"></script>
-<script src="./admin-client.js?v=20261115-payroll"></script>
+<script src="./admin-client.js?v=20261207"></script>
 <base target="_self">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="mobile-web-app-capable" content="yes">
@@ -105,29 +107,29 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
   <div class="login-card">
     <div class="login-logo"><i class="material-icons">admin_panel_settings</i></div>
     <h2 style="margin:0 0 5px 0;color:#111827">Quản Trị Viên</h2>
-    <div class="inp-group"><input id="adm-u" class="inp-field" placeholder="Tên đăng nhập" aria-label="Tên đăng nhập quản trị" autocomplete="username" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}"></div>
-    <div class="inp-group" style="position:relative"><input id="adm-p" type="password" class="inp-field" placeholder="Mật khẩu" aria-label="Mật khẩu quản trị" autocomplete="current-password" enterkeyhint="go" style="padding-right:76px" onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}"><button type="button" aria-controls="adm-p" aria-pressed="false" aria-label="Hiện mật khẩu" onclick="toggleAdminPassword(this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:8px;border:0;border-radius:6px;background:transparent;color:#475569;cursor:pointer">Hiện</button></div>
-    <button class="btn" onclick="doLogin()" id="btn-login-submit" style="width:100%;padding:14px;font-size:16px">ĐĂNG NHẬP</button>
+    <div class="inp-group"><input id="adm-u" class="inp-field" placeholder="Tên đăng nhập" aria-label="Tên đăng nhập quản trị" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="inp-group" style="position:relative"><input id="adm-p" type="password" class="inp-field" placeholder="Mật khẩu" aria-label="Mật khẩu quản trị" autocomplete="current-password" enterkeyhint="go" style="padding-right:76px"><button type="button" aria-controls="adm-p" aria-pressed="false" aria-label="Hiện mật khẩu" data-click="toggle-password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:8px;border:0;border-radius:6px;background:transparent;color:#475569;cursor:pointer">Hiện</button></div>
+    <button class="btn" data-click="login" id="btn-login-submit" style="width:100%;padding:14px;font-size:16px">ĐĂNG NHẬP</button>
   </div>
 </div>
 
 <div class="sidebar">
   <div class="brand"><i class="material-icons" style="color:#6366f1">grid_view</i> <span>CHẤM CÔNG PRO</span></div>
   <div class="menu">
-    <div class="menu-item" onclick="sw('monitor',this)"><i class="material-icons-outlined">visibility</i> <span>Giám sát</span></div>
-    <div class="menu-item active" onclick="sw('dash',this)"><i class="material-icons-outlined">dashboard</i> <span>Tổng quan</span></div>
-    <div class="menu-item" onclick="sw('staff',this)"><i class="material-icons-outlined">people</i> <span>Nhân sự</span></div>
-    <div class="menu-item" onclick="sw('schedule',this)"><i class="material-icons-outlined">calendar_today</i> <span>Xếp lịch</span></div>
-    <div class="menu-item" onclick="sw('matrix',this)"><i class="material-icons-outlined">apps</i> <span>TKB Tổng</span></div>
-    <div class="menu-item" onclick="sw('draft',this)"><i class="material-icons-outlined">science</i> <span>Lịch thử nghiệm</span></div>
-    <div class="menu-item" onclick="sw('report',this)"><i class="material-icons-outlined">analytics</i> <span>Báo cáo</span></div>
+    <div class="menu-item" data-tab="monitor"><i class="material-icons-outlined">visibility</i> <span>Giám sát</span></div>
+    <div class="menu-item active" data-tab="dash"><i class="material-icons-outlined">dashboard</i> <span>Tổng quan</span></div>
+    <div class="menu-item" data-tab="staff"><i class="material-icons-outlined">people</i> <span>Nhân sự</span></div>
+    <div class="menu-item" data-tab="schedule"><i class="material-icons-outlined">calendar_today</i> <span>Xếp lịch</span></div>
+    <div class="menu-item" data-tab="matrix"><i class="material-icons-outlined">apps</i> <span>TKB Tổng</span></div>
+    <div class="menu-item" data-tab="draft"><i class="material-icons-outlined">science</i> <span>Lịch thử nghiệm</span></div>
+    <div class="menu-item" data-tab="report"><i class="material-icons-outlined">analytics</i> <span>Báo cáo</span></div>
   </div>
-  <div style="padding:20px"><button onclick="logout()" class="btn btn-danger" style="width:100%;justify-content:center"><i class="material-icons-outlined">logout</i></button></div>
+  <div style="padding:20px"><button data-click="logout" class="btn btn-danger" style="width:100%;justify-content:center"><i class="material-icons-outlined">logout</i></button></div>
 </div>
 
 <div class="main">
   <div id="tab-dash" class="section active">
-    <div class="top-bar"><div class="page-title">📡 Hoạt động chấm công</div><button class="btn btn-ghost" onclick="loadLogs()"><i class="material-icons">refresh</i> Làm mới</button></div>
+    <div class="top-bar"><div class="page-title">📡 Hoạt động chấm công</div><button class="btn btn-ghost" data-click="logs"><i class="material-icons">refresh</i> Làm mới</button></div>
     <div class="card"><div id="log-container">Đang tải dữ liệu...</div></div>
     <div class="card" style="border-top: 4px solid #EF4444; margin-top:20px;">
       <div class="card-header" style="border:none; padding-bottom:0;"><h3 class="card-title" style="color:#B91C1C"><i class="material-icons">settings</i> CÀI ĐẶT HỆ THỐNG VSP</h3></div>
@@ -139,7 +141,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
         <label style="display:block; font-size:12px; font-weight:bold; color:#64748b; margin-bottom:5px;">Email nhận thông báo (cách nhau bởi dấu phẩy):</label>
         <textarea id="conf-emails" class="inp-field" style="height:60px;" placeholder="sếp1@gmail.com, sếp2@gmail.com"></textarea>
       </div>
-      <button onclick="saveVSPSettings()" class="btn" style="background:#EF4444; width:100%;"><i class="material-icons" style="font-size:16px;">save</i> LƯU CẤU HÌNH VSP</button>
+      <button data-click="save-settings" class="btn" style="background:#EF4444; width:100%;"><i class="material-icons" style="font-size:16px;">save</i> LƯU CẤU HÌNH VSP</button>
     </div>
   </div>
 
@@ -150,10 +152,10 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
       <div style="display:flex;gap:10px;margin-bottom:15px">
          <input id="n-ma" class="inp-field col" placeholder="Mã NV (VD: NV01)">
          <input id="n-ten" class="inp-field col" placeholder="Họ tên" style="flex:1">
-         <input id="n-pass" class="inp-field col" placeholder="Mật khẩu" style="flex:1">
+         <input id="n-pass" class="inp-field col" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Mật khẩu (tối thiểu 12 ký tự)" style="flex:1">
          <select id="n-cv" class="inp-field col"><option>Giáo viên</option><option>Quản lý</option><option>Thực tập</option></select>
       </div>
-      <button class="btn" onclick="addStaff()" id="btn-add-st" style="width:100%">LƯU NHÂN VIÊN</button>
+      <button class="btn" data-click="add-staff" id="btn-add-st" style="width:100%">LƯU NHÂN VIÊN</button>
     </div>
     <div class="card"><div id="staff-list">Đang tải...</div></div>
   </div>
@@ -168,14 +170,14 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
             <div class="col"><label>Từ tháng</label><input type="month" id="clone-src" class="inp-field"></div>
             <div class="col"><label>Đến tháng</label><input type="month" id="clone-tgt" class="inp-field"></div>
         </div>
-        <button class="btn" onclick="cloneSch()" id="btn-clone" style="width:100%;background:#4338ca">⚡ SAO CHÉP NGAY</button>
+        <button class="btn" data-click="clone-schedule" id="btn-clone" style="width:100%;background:#4338ca">⚡ SAO CHÉP NGAY</button>
     </div>
 
     <div class="card">
        <div class="card-header"><h3 class="card-title">Xếp lịch thủ công</h3></div>
        <div class="row-inputs">
           <select id="sch-nv" class="inp-field col"></select>
-          <select id="sch-mode" class="inp-field col" onchange="toggleMode()"><option value="single">Một ngày</option><option value="multi">Lặp lại</option></select>
+          <select id="sch-mode" class="inp-field col" ><option value="single">Một ngày</option><option value="multi">Lặp lại</option></select>
        </div>
        <div id="box-single" class="row-inputs"><input type="date" id="sch-date" class="inp-field"></div>
        <div id="box-multi" class="row-inputs" style="display:none">
@@ -190,18 +192,18 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
        </div>
        <div class="row-inputs">
           <input id="sch-name" class="inp-field col" placeholder="Tên ca">
-          <select id="sch-loc" class="inp-field col" onchange="checkLoc('sch')"></select>
+          <select id="sch-loc" class="inp-field col" ></select>
           <input id="sch-h1" type="time" class="inp-field" style="width:100px">
           <input id="sch-h2" type="time" class="inp-field" style="width:100px">
        </div>
        <div id="custom-loc-wrap-sch" style="display:none;margin-bottom:15px"><input id="sch-loc-custom" class="inp-field" placeholder="Nhập tên địa điểm..."></div>
-       <button class="btn" id="btn-sch" onclick="handleSch()" style="width:100%">+ LÊN LỊCH NGAY</button>
+       <button class="btn" id="btn-sch" data-click="add-schedule" style="width:100%">+ LÊN LỊCH NGAY</button>
     </div>
     
     <div class="card">
        <div class="card-header">
           <h3 class="card-title">Lịch đã xếp</h3>
-          <div><button class="btn btn-danger" onclick="deleteSelected()">🗑️ Xóa</button> <button class="btn btn-ghost" onclick="loadSch()">Tải lại</button></div>
+          <div><button class="btn btn-danger" data-click="delete-selected">🗑️ Xóa</button> <button class="btn btn-ghost" data-click="schedules">Tải lại</button></div>
        </div>
        <div id="sch-list">Đang tải...</div>
     </div>
@@ -213,7 +215,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
        <div class="card-header" style="border-bottom:1px solid #E0E7FF"><h3 class="card-title" style="color:#4338CA">👁️ Xem TKB Theo Cơ Sở</h3></div>
        <div class="row-inputs" style="align-items:flex-end">
           <div style="flex:1"><label>Chọn tuần xem:</label><input type="date" id="view-week" class="inp-field"></div>
-          <button class="btn" onclick="loadMatrix()" style="background:#4338CA;flex:1">HIỂN THỊ TKB</button>
+          <button class="btn" data-click="matrix" style="background:#4338CA;flex:1">HIỂN THỊ TKB</button>
        </div>
        <div style="overflow-x:auto;margin-top:15px">
            <table class="data-table">
@@ -232,8 +234,8 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
           <input id="mst-ca" class="inp-field col" placeholder="Tên Ca">
           <input type="time" id="mst-t1" class="inp-field">
           <input type="time" id="mst-t2" class="inp-field">
-          <select id="mst-loc" class="inp-field col" onchange="checkLoc('mst')"></select>
-          <button class="btn" onclick="addMasterRow()">+ DÒNG</button>
+          <select id="mst-loc" class="inp-field col" ></select>
+          <button class="btn" data-click="add-master-row">+ DÒNG</button>
        </div>
        <div id="custom-loc-wrap-mst" style="display:none;margin-bottom:15px"><input id="mst-loc-custom" class="inp-field" placeholder="Nhập địa điểm..."></div>
        <div style="overflow-x:auto;margin-top:15px">
@@ -242,7 +244,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
             <tbody id="master-body"></tbody>
          </table>
        </div>
-       <div style="margin-top:20px;text-align:right"><button class="btn" id="btn-save-mst" onclick="saveMaster()">💾 LƯU TOÀN BỘ TKB</button></div>
+       <div style="margin-top:20px;text-align:right"><button class="btn" id="btn-save-mst" data-click="save-master">💾 LƯU TOÀN BỘ TKB</button></div>
     </div>
   </div>
 
@@ -281,15 +283,15 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
         </div>
 
         <div class="row-inputs">
-            <button type="button" onclick="findAvailableTeachers()" style="background:#10b981; color:white; padding:10px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; flex: 1; display:flex; justify-content:center; align-items:center; gap:5px; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);">
+            <button type="button" data-click="find-teachers" style="background:#10b981; color:white; padding:10px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; flex: 1; display:flex; justify-content:center; align-items:center; gap:5px; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);">
                 <i class="material-icons" style="font-size:18px;">person_search</i> TÌM GIÁO VIÊN RẢNH
             </button> 
-            <button class="btn" onclick="addDraft()" style="background: #D97706; white-space: nowrap; flex: 1; justify-content:center; border-radius:8px;">
+            <button class="btn" data-click="add-draft" style="background: #D97706; white-space: nowrap; flex: 1; justify-content:center; border-radius:8px;">
                 + THÊM VÀO NHÁP
             </button>
         </div>
         <div style="margin-top:10px; text-align:right;">
-            <button class="btn btn-danger" onclick="clearDraft()">🗑️ XÓA TOÀN BỘ BẢN NHÁP</button>
+            <button class="btn btn-danger" data-click="clear-draft">🗑️ XÓA TOÀN BỘ BẢN NHÁP</button>
         </div>
     </div>
 
@@ -304,7 +306,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
                     <span style="font-weight:600; color:#64748B; font-size:13px;">đến:</span>
                     <input type="date" id="export-end" class="inp-field" style="width:auto; padding:6px; font-size:13px;">
                 </div>
-                <button onclick="exportDraftToMain()" style="background:#2563EB; color:white; padding:8px 15px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; display:flex; align-items:center; gap:5px; box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2); margin-left:auto;">
+                <button data-click="export-draft" style="background:#2563EB; color:white; padding:8px 15px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; display:flex; align-items:center; gap:5px; box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2); margin-left:auto;">
                     <i class="material-icons" style="font-size:18px;">publish</i> CHỐT & RẢI LỊCH TỰ ĐỘNG
                 </button>
             </div>
@@ -340,7 +342,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
   <div id="tab-report" class="section">
     <div class="top-bar"><div class="page-title">📊 Xuất bảng lương</div></div>
     <div class="card">
-       <div class="row-inputs"><select id="rpt-nv" class="inp-field col"></select><input type="month" id="rpt-m" class="inp-field col"><button class="btn" id="btn-ex" onclick="doReport()">XUẤT BẢNG LƯƠNG EXCEL</button></div>
+       <div class="row-inputs"><select id="rpt-nv" class="inp-field col"></select><input type="month" id="rpt-m" class="inp-field col"><button class="btn" id="btn-ex" data-click="export-report">XUẤT BẢNG LƯƠNG EXCEL</button></div>
        <p style="font-size:13px;color:#64748b;line-height:1.6">Mỗi giáo viên một tab, có tổng số ca và ô nhập đơn giá/khoản trừ để tính lương. Có thể mở file bằng Excel hoặc nhập vào Google Sheets.</p><div id="rpt-res" style="margin-top:10px" aria-live="polite"></div>
        <hr style="margin:20px 0;border:0;border-top:1px dashed #ccc">
        <p>Lịch sử được giữ trên Firebase. Thao tác xóa từng lượt công có bản sao trong nhật ký quản trị.</p>
@@ -348,7 +350,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
   </div>
   
   <div id="tab-monitor" class="section">
-    <div class="top-bar"><div class="page-title">🔴 Giám sát hôm nay</div><button class="btn btn-ghost" onclick="loadMonitor()"><i class="material-icons">refresh</i> Tải lại</button></div>
+    <div class="top-bar"><div class="page-title">🔴 Giám sát hôm nay</div><button class="btn btn-ghost" data-click="monitor"><i class="material-icons">refresh</i> Tải lại</button></div>
     
     <div class="row-inputs" style="align-items: flex-start;">
         <div class="card col" style="border-top: 4px solid #10B981;">
@@ -366,7 +368,7 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
 
 <div id="detail-modal" class="modal-overlay">
   <div class="modal-box">
-     <div style="display:flex;justify-content:space-between;margin-bottom:15px"><h3 id="dm-title" style="margin:0">Chi tiết</h3><button onclick="document.getElementById('detail-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer">✕</button></div>
+     <div style="display:flex;justify-content:space-between;margin-bottom:15px"><h3 id="dm-title" style="margin:0">Chi tiết</h3><button data-click="close-detail" style="background:none;border:none;font-size:20px;cursor:pointer">✕</button></div>
      <div id="dm-content" style="max-height:400px;overflow-y:auto"></div>
   </div>
 </div>
@@ -376,8 +378,11 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
 <script>
 
 var VSP_LOCATIONS=[];
+function htmlText(value){
+   return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function showToast(msg, type='info'){
-   msg=String(msg).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   msg=htmlText(msg);
    var d = document.createElement('div');
    d.className = 'toast';
    d.style.borderLeftColor = type=='error' ? '5px solid #EF4444' : '5px solid #10B981';
@@ -387,7 +392,7 @@ function showToast(msg, type='info'){
 }
 
 function startLoad(id){ var b=document.getElementById(id); if(b){b.dataset.tx=b.innerText; b.classList.add('loading'); b.innerText='...';} }
-function stopLoad(id){ var b=document.getElementById(id); if(b){b.innerHTML=b.dataset.tx; b.classList.remove('loading');} }
+function stopLoad(id){ var b=document.getElementById(id); if(b){b.textContent=b.dataset.tx; b.classList.remove('loading');} }
 
 
 function toggleAdminPassword(button){
@@ -444,11 +449,11 @@ function loadLogs(){
   VSPAdmin.rpc.withSuccessHandler(d=>{
     if(!d || d.length==0){ document.getElementById('log-container').innerHTML='Chưa có dữ liệu.'; return; }
     
-    var people={}; d.sort((a,b)=>parseTime(a[0])-parseTime(b[0]));
+    var people=Object.create(null); d.sort((a,b)=>parseTime(a[0])-parseTime(b[0]));
     d.forEach(r=>{
         var name=r[2].trim(), tStr=r[0].split(' ')[0], dStr=r[0].split(' ')[1], type=r[3], ca=r[4], st=r[5];
-        if(!people[name]) people[name]={}; 
-        if(!people[name][dStr]) people[name][dStr]={};
+        if(!people[name]) people[name]=Object.create(null);
+        if(!people[name][dStr]) people[name][dStr]=Object.create(null);
         if(!people[name][dStr][ca]) people[name][dStr][ca]={id:r[1]};
         var s=people[name][dStr][ca];
         if(type=='VÀO'){ s.in=tStr; s.tIn=r[0]; if(r[7])s.img=r[7]; }
@@ -461,7 +466,7 @@ function loadLogs(){
         var uid = 'acc-' + Math.floor(Math.random() * 1000000);
         
         h += `<div class="acc-group">
-                <div class="acc-head" onclick="toggleAcc('${uid}')">
+                <div class="acc-head" data-click="toggle-accordion" data-id="${uid}">
                    <div style="display:flex;align-items:center;gap:10px">
                       <i class="material-icons" style="color:#4F46E5">account_circle</i> ${p}
                    </div>
@@ -477,15 +482,15 @@ function loadLogs(){
                 if(s.cancel){
                     stt='<span class="tag err">ĐÃ HỦY</span>';
                     time=s.cancel.replace('🚫 ĐÃ HỦY: ','');
-                    del=`<button style="color:red;border:none;background:none;cursor:pointer" onclick="delLog('${s.id}','${s.tCancel}')" title="Xóa"><i class="material-icons">delete</i></button>`;
+                    del=`<button style="color:red;border:none;background:none;cursor:pointer" data-click="delete-log" data-id="${s.id}" data-time="${s.tCancel}" title="Xóa"><i class="material-icons">delete</i></button>`;
                 } else if(s.in && s.out){ 
                     stt='<span class="tag ok">HOÀN THÀNH</span>';
                     time=`${s.in} - ${s.out}`;
-                    del=`<button style="color:red;border:none;background:none;cursor:pointer" onclick="delLog('${s.id}','${s.tOut}')" title="Xóa giờ Ra"><i class="material-icons">delete</i></button>`;
+                    del=`<button style="color:red;border:none;background:none;cursor:pointer" data-click="delete-log" data-id="${s.id}" data-time="${s.tOut}" title="Xóa giờ Ra"><i class="material-icons">delete</i></button>`;
                 } else if(s.in){
                     stt='<span class="tag wait">ĐANG LÀM</span>';
                     time=`${s.in} - ...`;
-                    del=`<button style="color:red;border:none;background:none;cursor:pointer" onclick="delLog('${s.id}','${s.tIn}')" title="Xóa giờ Vào"><i class="material-icons">delete</i></button>`;
+                    del=`<button style="color:red;border:none;background:none;cursor:pointer" data-click="delete-log" data-id="${s.id}" data-time="${s.tIn}" title="Xóa giờ Vào"><i class="material-icons">delete</i></button>`;
                 }
                 
                 var img = s.img ? `<img data-firebase-photo="${s.img}" class="log-avt" alt="Ảnh chấm công">` : `<div class="log-avt" style="background:#eee"></div>`;
@@ -525,8 +530,8 @@ function loadStaff(){
      d.forEach(r=>{
         h+=`<tr>
               <td>${r.ten}<br><small>${r.ma}</small></td>
-              <td><span class="stat-badge-link" onclick="viewWork('${r.ma}',this.closest('tr').querySelector('td').textContent)">${r.soCaThangNay} ca (Xem công)</span></td>
-              <td><button style="color:red;border:none;background:none;cursor:pointer" onclick="delStf('${r.ma}')"><i class="material-icons">delete</i></button></td>
+              <td><span class="stat-badge-link" data-click="view-work" data-id="${r.ma}">${r.soCaThangNay} ca (Xem công)</span></td>
+              <td><button style="color:red;border:none;background:none;cursor:pointer" data-click="delete-staff" data-id="${r.ma}"><i class="material-icons">delete</i></button></td>
             </tr>`;
      });
      document.getElementById('staff-list').innerHTML=h+'</tbody></table>';
@@ -593,7 +598,22 @@ function viewWork(ma, ten) {
         document.getElementById('dm-content').innerHTML = h;
     }).getAdminStaffDetails(ma);
 }
-function addStaff(){ var m=document.getElementById('n-ma').value,t=document.getElementById('n-ten').value,p=document.getElementById('n-pass').value,c=document.getElementById('n-cv').value; if(!m||!t||!p)return showToast("Thiếu thông tin","error"); startLoad('btn-add-st'); VSPAdmin.rpc.withSuccessHandler(r=>{ stopLoad('btn-add-st'); showToast(r); loadStaff(); }).addStaff(m,p,t,'',c); }
+function addStaff(){
+  const passwordInput = document.getElementById('n-pass');
+  const code = document.getElementById('n-ma').value.trim();
+  const name = document.getElementById('n-ten').value.trim();
+  const password = passwordInput.value.trim();
+  const role = document.getElementById('n-cv').value;
+  if (!code || !name || !password) return showToast('Thiếu thông tin', 'error');
+  if (password.length < 12) return showToast('Mật khẩu cần ít nhất 12 ký tự.', 'error');
+  startLoad('btn-add-st');
+  VSPAdmin.rpc.withSuccessHandler(result => {
+    passwordInput.value = '';
+    stopLoad('btn-add-st');
+    showToast(result);
+    loadStaff();
+  }).addStaff(code, password, name, '', role);
+}
 function delStf(m){ if(confirm('Xóa NV này?')) VSPAdmin.rpc.withSuccessHandler(loadStaff).deleteStaff(m); }
 
 function loadStaffSel(){ 
@@ -626,7 +646,7 @@ function loadSch(){
             var ms = g[n], t = 0;
             for(var m in ms) t += ms[m].length;
             h += `<div class="acc-group">
-                    <div class="acc-head" onclick="toggleAcc('${uid}')">
+                    <div class="acc-head" data-click="toggle-accordion" data-id="${uid}">
                         <div style="display:flex;align-items:center;gap:10px"><i class="material-icons" style="color:#6366f1">account_circle</i><span><b>${n}</b> <span style="font-weight:normal;color:#666">(${t} ca)</span></span></div>
                         <i class="material-icons">expand_more</i>
                     </div>
@@ -639,7 +659,7 @@ function loadSch(){
                                 <input type="checkbox" class="sch-chk" value="${s.id}">
                                 <div><b>${s.ngay}</b> - ${s.ca} (${s.loc})</div>
                             </div>
-                            <button onclick="delSch('${s.id}')" style="color:red;border:none;background:none;cursor:pointer"><i class="material-icons">close</i></button>
+                            <button data-click="delete-schedule" data-id="${s.id}" style="color:red;border:none;background:none;cursor:pointer"><i class="material-icons">close</i></button>
                           </div>`;
                 });
             }
@@ -688,7 +708,7 @@ function loadMatrix(){
         function renderGroupedShifts(shiftsData, isKhac) {
             if(shiftsData.length === 0) return '';
             
-            var grouped = {};
+            var grouped = Object.create(null);
             // Thuật toán gộp theo Tên ca + Giờ (+ Tên địa điểm nếu là cơ sở Khác)
             shiftsData.forEach(s => {
                 var key = s.ca + "|" + s.time + (isKhac ? "|" + s.loc : ""); 
@@ -748,12 +768,12 @@ function addMasterRow(){
    
    var ops=document.getElementById('staff-data-store').innerHTML;
    var rid='mr-'+Date.now();
-   var h=`<tr id="${rid}" data-ca="${ca}" data-t1="${t1}" data-t2="${t2}" data-loc="${loc}">
+   var h=`<tr id="${rid}" data-ca="${htmlText(ca)}" data-t1="${htmlText(t1)}" data-t2="${htmlText(t2)}" data-loc="${htmlText(loc)}">
             <td style="background:#FFF7ED;border-left:3px solid #F97316">
-                <div style="font-weight:bold;color:#C2410C">${ca}</div>
-                <div style="font-size:11px">${t1} - ${t2}</div>
-                <div style="font-size:11px;color:#666">📍 ${loc}</div>
-                <div style="margin-top:5px;cursor:pointer;color:red;font-size:11px;text-decoration:underline" onclick="document.getElementById('${rid}').remove()">Xóa</div>
+                <div style="font-weight:bold;color:#C2410C">${htmlText(ca)}</div>
+                <div style="font-size:11px">${htmlText(t1)} - ${htmlText(t2)}</div>
+                <div style="font-size:11px;color:#666">📍 ${htmlText(loc)}</div>
+                <div style="margin-top:5px;cursor:pointer;color:red;font-size:11px;text-decoration:underline" data-click="remove-master-row" data-id="${rid}">Xóa</div>
             </td>`;
    [1,2,3,4,5,6,0].forEach(d=>{ h+=`<td><select class="inp-field teacher-select" data-d="${d}" style="min-width:80px;font-size:12px;padding:5px">${ops}</select></td>`; });
    document.getElementById('master-body').insertAdjacentHTML('beforeend', h+'</tr>');
@@ -802,6 +822,11 @@ function parseTime(t){try{var p=t.split(' '),hm=p[0].split(':'),d=p[1].split('/'
 function parseDate(d){try{var p=d.split('/');return new Date(p[2],p[1]-1,p[0]).getTime()}catch(e){return 0}}
 
 
+function monitorGps(row){
+    if (!row.mapUrl) return '';
+    return `<div style="font-size:12px;color:#475569"><a href="${row.mapUrl}" target="_blank" rel="noopener noreferrer">Xem điểm GPS trên Google Maps</a>${row.gpsLabel ? ' · ' + row.gpsLabel : ''}</div>`;
+}
+
 function loadMonitor(){
     document.getElementById('monitor-in-list').innerHTML = '<div class="spinner"></div>';
     document.getElementById('monitor-out-list').innerHTML = '<div class="spinner"></div>';
@@ -816,6 +841,7 @@ function loadMonitor(){
                         <div>
                             <div style="font-weight:bold;color:#1F2937">${r.ten}</div>
                             <div style="font-size:12px;color:#666">🕒 ${r.gio} | 📍 ${r.loc}</div>
+                            ${monitorGps(r)}
                             <div style="font-size:11px;color:#4F46E5;font-weight:500">${r.ca}</div>
                         </div>
                     </div>`;
@@ -831,6 +857,7 @@ function loadMonitor(){
                         <div>
                             <div style="font-weight:bold;color:#1F2937">${r.ten}</div>
                             <div style="font-size:12px;color:#666">🕒 ${r.gio} | 📍 ${r.loc}</div>
+                            ${monitorGps(r)}
                             <div style="font-size:11px;color:#666;font-weight:500">${r.ca}</div>
                         </div>
                     </div>`;
@@ -948,11 +975,11 @@ function findAvailableTeachers() {
     });
 
     var html = '<div style="margin-bottom:20px;"><h4 style="color:#10B981; margin:0 0 10px 0; border-bottom:2px solid #D1FAE5; padding-bottom:5px;">🟢 CÓ THỂ NHẬN CA:</h4>';
-    if(freeTeachers.length > 0) freeTeachers.forEach(t => html += `<div style="padding:8px 0; border-bottom:1px dashed #E5E7EB; font-weight:500; color:#374151;">${t}</div>`);
+    if(freeTeachers.length > 0) freeTeachers.forEach(t => html += `<div style="padding:8px 0; border-bottom:1px dashed #E5E7EB; font-weight:500; color:#374151;">${htmlText(t)}</div>`);
     else html += '<div style="color:#9CA3AF; font-style:italic;">Không có giáo viên nào rảnh!</div>';
     
     html += '</div><div><h4 style="color:#EF4444; margin:0 0 10px 0; border-bottom:2px solid #FEE2E2; padding-bottom:5px;">🔴 ĐANG BỊ KẸT LỊCH:</h4>';
-    if(busyTeachers.length > 0) busyTeachers.forEach(t => html += `<div style="padding:8px 0; border-bottom:1px dashed #E5E7EB; color:#B91C1C;">${t}</div>`);
+    if(busyTeachers.length > 0) busyTeachers.forEach(t => html += `<div style="padding:8px 0; border-bottom:1px dashed #E5E7EB; color:#B91C1C;">${htmlText(t)}</div>`);
     else html += '<div style="color:#9CA3AF; font-style:italic;">Không có ai bị kẹt lịch!</div>';
     html += '</div>';
 
@@ -1045,8 +1072,7 @@ function renderDraft() {
         }
     }
     
-    var teacherStats = {};
-    var teacherStats = {};
+    var teacherStats = Object.create(null);
     var dayNames = {1:"T2", 2:"T3", 3:"T4", 4:"T5", 5:"T6", 6:"T7", 0:"CN"};
     draftData.forEach(item => { if(!teacherStats[item.nv]) teacherStats[item.nv] = []; teacherStats[item.nv].push(item); });
     var zeroShiftTeachers = allTeachers.filter(nv => !teacherStats[nv]);
@@ -1070,16 +1096,16 @@ function renderDraft() {
                 var isConflict = conflictIds.includes(s.id); if(isConflict) hasConflict = true;
                 var bgStyle = isConflict ? 'background: #FEF2F2; border-left: 3px solid #EF4444; border-radius: 4px;' : 'border-top: 1px dashed #C7D2FE;';
                 var alertIcon = isConflict ? '<i class="material-icons" style="font-size:14px; color:#EF4444; vertical-align:middle;" title="Trùng giờ!">warning</i> ' : '';
-                detailHtml += `<div style="font-size: 11px; color: #475569; margin-top: 5px; padding: 6px 4px; line-height: 1.4; ${bgStyle}">${alertIcon}<span style="font-weight:bold; color:#D97706">${dayNames[s.day]}</span>: ${s.ca} <span style="font-weight:bold; color:#2563EB;">(${s.time})</span><br><span style="font-size:10px; color:#64748B">📍 ${s.loc}</span></div>`;
+                detailHtml += `<div style="font-size: 11px; color: #475569; margin-top: 5px; padding: 6px 4px; line-height: 1.4; ${bgStyle}">${alertIcon}<span style="font-weight:bold; color:#D97706">${dayNames[s.day] || ''}</span>: ${htmlText(s.ca)} <span style="font-weight:bold; color:#2563EB;">(${htmlText(s.time)})</span><br><span style="font-size:10px; color:#64748B">📍 ${htmlText(s.loc)}</span></div>`;
             });
             var cardBg = hasConflict ? '#FEF2F2' : '#EEF2FF'; var cardBorder = hasConflict ? '#FCA5A5' : '#C7D2FE'; var cardTitleColor = hasConflict ? '#DC2626' : '#4338CA';
-            statsHtml += `<div style="background: ${cardBg}; padding: 12px; border-radius: 12px; border: 1px solid ${cardBorder}; min-width: 175px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);"><div style="color: ${cardTitleColor}; font-size: 13px; font-weight: 900; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;"><span><i class="material-icons" style="font-size: 16px; vertical-align: bottom;">person</i> ${nv}</span><span style="color: #EF4444; background: #FEE2E2; padding: 2px 6px; border-radius: 6px; font-size: 11px;">${shifts.length} ca</span></div>${detailHtml}</div>`;
+            statsHtml += `<div style="background: ${cardBg}; padding: 12px; border-radius: 12px; border: 1px solid ${cardBorder}; min-width: 175px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);"><div style="color: ${cardTitleColor}; font-size: 13px; font-weight: 900; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;"><span><i class="material-icons" style="font-size: 16px; vertical-align: bottom;">person</i> ${htmlText(nv)}</span><span style="color: #EF4444; background: #FEE2E2; padding: 2px 6px; border-radius: 6px; font-size: 11px;">${shifts.length} ca</span></div>${detailHtml}</div>`;
         }
         statsHtml += '</div>';
         
         if(zeroShiftTeachers.length > 0) {
             statsHtml += '<div style="width:100%; font-size:12px; font-weight:bold; color:#D97706; margin-top:20px; margin-bottom:8px; border-top:1px dashed #CBD5E1; padding-top:15px;">⚠️ GIÁO VIÊN ĐANG TRỐNG LỊCH:</div><div style="display: flex; flex-wrap: wrap; gap: 8px; width: 100%;">';
-            zeroShiftTeachers.forEach(nv => { statsHtml += `<div style="background: #FFFBEB; color: #B45309; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #FDE68A;"><i class="material-icons" style="font-size: 14px; vertical-align: middle;">person_off</i> ${nv}</div>`; });
+            zeroShiftTeachers.forEach(nv => { statsHtml += `<div style="background: #FFFBEB; color: #B45309; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #FDE68A;"><i class="material-icons" style="font-size: 14px; vertical-align: middle;">person_off</i> ${htmlText(nv)}</div>`; });
             statsHtml += '</div>';
         }
         statsBox.innerHTML = statsHtml;
@@ -1091,16 +1117,16 @@ function renderDraft() {
     } else {
         var uniqueLocs = [...new Set(draftData.map(item => item.loc))]; var h = '';
         uniqueLocs.forEach(locName => {
-            h += `<tr><td style="font-weight:bold;background:#FFFBEB;color:#B45309;border-left:4px solid #F59E0B">${locName}</td>`;
+            h += `<tr><td style="font-weight:bold;background:#FFFBEB;color:#B45309;border-left:4px solid #F59E0B">${htmlText(locName)}</td>`;
             [1,2,3,4,5,6,0].forEach(day => {
                 var cellHtml = ''; var shifts = draftData.filter(x => x.day === day && x.loc === locName);
                 if(shifts.length > 0){
-                    var grouped = {};
+                    var grouped = Object.create(null);
                     shifts.forEach(s => { var key = s.ca + " | " + s.time; if(!grouped[key]) grouped[key] = { ca: s.ca, time: s.time, teachers: [] }; grouped[key].teachers.push({ id: s.id, nv: s.nv }); });
                     for(var key in grouped) {
                         var g = grouped[key]; var nvHtml = '';
-                        g.teachers.forEach(t => { nvHtml += `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #FDE68A;"><span><i class="material-icons" style="font-size:10px;color:#D97706">person</i> ${t.nv}</span><div style="display:flex;gap:10px"><button onclick="editDraft('${t.id}')" style="color:#2563EB;background:none;border:none;cursor:pointer;padding:0;display:flex;" title="Sửa ca"><i class="material-icons" style="font-size:14px">edit</i></button><button onclick="deleteDraft('${t.id}')" style="color:#EF4444;background:none;border:none;cursor:pointer;padding:0;display:flex;" title="Xóa ca"><i class="material-icons" style="font-size:14px">close</i></button></div></div>`; });
-                        cellHtml += `<div class="tkb-card" style="border-color:#FDE68A; background:#FFF; padding:8px; margin-bottom:8px; box-shadow:0 2px 4px rgba(217, 119, 6, 0.1);"><div style="font-weight:bold;color:#D97706;margin-bottom:2px;font-size:12px;">${g.ca}</div><div style="font-size:10px;color:#666;margin-bottom:6px;">🕒 ${g.time}</div>${nvHtml}</div>`;
+                        g.teachers.forEach(t => { nvHtml += `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #FDE68A;"><span><i class="material-icons" style="font-size:10px;color:#D97706">person</i> ${htmlText(t.nv)}</span><div style="display:flex;gap:10px"><button data-click="edit-draft" data-id="${htmlText(t.id)}" style="color:#2563EB;background:none;border:none;cursor:pointer;padding:0;display:flex;" title="Sửa ca"><i class="material-icons" style="font-size:14px">edit</i></button><button data-click="delete-draft" data-id="${htmlText(t.id)}" style="color:#EF4444;background:none;border:none;cursor:pointer;padding:0;display:flex;" title="Xóa ca"><i class="material-icons" style="font-size:14px">close</i></button></div></div>`; });
+                        cellHtml += `<div class="tkb-card" style="border-color:#FDE68A; background:#FFF; padding:8px; margin-bottom:8px; box-shadow:0 2px 4px rgba(217, 119, 6, 0.1);"><div style="font-weight:bold;color:#D97706;margin-bottom:2px;font-size:12px;">${htmlText(g.ca)}</div><div style="font-size:10px;color:#666;margin-bottom:6px;">🕒 ${htmlText(g.time)}</div>${nvHtml}</div>`;
                     }
                 }
                 h += `<td style="vertical-align:top; background:#FAFAFA;">${cellHtml}</td>`;
@@ -1115,7 +1141,7 @@ function renderDraft() {
         if(allTeachers.length === 0) hGV = '<tr><td colspan="8" style="text-align:center;color:#999;padding:30px;">Đang tải danh sách giáo viên...</td></tr>';
         else {
             allTeachers.forEach(nv => {
-                hGV += `<tr><td style="font-weight:bold; background:#F8FAFC; color:#334155; border-right:2px solid #E2E8F0;">${nv}</td>`;
+                hGV += `<tr><td style="font-weight:bold; background:#F8FAFC; color:#334155; border-right:2px solid #E2E8F0;">${htmlText(nv)}</td>`;
                 [1,2,3,4,5,6,0].forEach(day => {
                     var shifts = draftData.filter(x => x.nv === nv && x.day === day);
                     if(shifts.length === 0) {
@@ -1123,7 +1149,7 @@ function renderDraft() {
                     } else {
                         var cellHtml = '';
                         shifts.sort((a,b) => a.time.localeCompare(b.time)); 
-                        shifts.forEach(s => { cellHtml += `<div style="background:#FEF2F2; border:1px solid #FCA5A5; border-left:4px solid #EF4444; padding:6px; margin-bottom:4px; border-radius:4px;"><div style="font-weight:bold; color:#B91C1C; font-size:11px;">${s.ca}</div><div style="color:#DC2626; font-size:11px; font-weight:900; margin:2px 0;">🕒 ${s.time}</div><div style="color:#7F1D1D; font-size:10px;">📍 ${s.loc}</div></div>`; });
+                        shifts.forEach(s => { cellHtml += `<div style="background:#FEF2F2; border:1px solid #FCA5A5; border-left:4px solid #EF4444; padding:6px; margin-bottom:4px; border-radius:4px;"><div style="font-weight:bold; color:#B91C1C; font-size:11px;">${htmlText(s.ca)}</div><div style="color:#DC2626; font-size:11px; font-weight:900; margin:2px 0;">🕒 ${htmlText(s.time)}</div><div style="color:#7F1D1D; font-size:10px;">📍 ${htmlText(s.loc)}</div></div>`; });
                         hGV += `<td style="vertical-align:top; background:#FAFAFA; border: 1px solid #F1F5F9;">${cellHtml}</td>`;
                     }
                 });
@@ -1141,6 +1167,39 @@ function saveVSPSettings() {
     VSPAdmin.rpc.withSuccessHandler(msg => alert(msg)).saveConfigToSheet(late, emails);
 }
 
+function handleAdminLoginKey(event){
+  if (event.key !== 'Enter' || document.getElementById('btn-login-submit').disabled) return;
+  event.preventDefault();
+  doLogin();
+}
+document.getElementById('adm-u').addEventListener('keydown', handleAdminLoginKey);
+document.getElementById('adm-p').addEventListener('keydown', handleAdminLoginKey);
+document.getElementById('sch-mode').addEventListener('change', toggleMode);
+document.getElementById('sch-loc').addEventListener('change', () => checkLoc('sch'));
+document.getElementById('mst-loc').addEventListener('change', () => checkLoc('mst'));
+const adminClicks = new Map([
+  ['login', doLogin], ['toggle-password', toggleAdminPassword], ['logout', logout],
+  ['logs', loadLogs], ['save-settings', saveVSPSettings], ['add-staff', addStaff],
+  ['clone-schedule', cloneSch], ['add-schedule', handleSch], ['delete-selected', deleteSelected],
+  ['schedules', loadSch], ['matrix', loadMatrix], ['add-master-row', addMasterRow],
+  ['save-master', saveMaster], ['find-teachers', findAvailableTeachers], ['add-draft', addDraft],
+  ['clear-draft', clearDraft], ['export-draft', exportDraftToMain], ['export-report', doReport],
+  ['monitor', loadMonitor], ['close-detail', () => { document.getElementById('detail-modal').style.display = 'none'; }],
+  ['toggle-accordion', control => toggleAcc(control.dataset.id)],
+  ['delete-log', control => delLog(control.dataset.id, control.dataset.time)],
+  ['view-work', control => viewWork(control.dataset.id, control.closest('tr').querySelector('td').textContent)],
+  ['delete-staff', control => delStf(control.dataset.id)],
+  ['delete-schedule', control => delSch(control.dataset.id)],
+  ['remove-master-row', control => document.getElementById(control.dataset.id)?.remove()],
+  ['edit-draft', control => editDraft(control.dataset.id)],
+  ['delete-draft', control => deleteDraft(control.dataset.id)],
+]);
+document.addEventListener('click', event => {
+  const control = event.target.closest('[data-click], [data-tab]');
+  if (!control || control.disabled) return;
+  if (control.dataset.tab) sw(control.dataset.tab, control);
+  else adminClicks.get(control.dataset.click)?.(control);
+});
 </script>
 </body>
 </html>
