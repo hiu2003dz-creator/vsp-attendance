@@ -1,5 +1,5 @@
 // Mỗi lần cập nhật ứng dụng, tăng số phiên bản này.
-const CACHE_NAME = "vsp-cc-cache-v70";
+const CACHE_NAME = "vsp-cc-cache-v71";
 const APP_SHELL = [
   "./",
   "./index.html",
