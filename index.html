@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-INqJYcaUUA+FI5vB8wNG7Apv866/E8eYGh+Xa4rcny0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-jbt8Po9wb5S5ZHmq3cr2Ie20GkP+W2aDFxHcso8Yess='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
 <meta name="referrer" content="no-referrer">
 <base target="_top">
 <meta charset="utf-8">
@@ -125,7 +125,7 @@
 
 <div id="sc-history" class="screen"><div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Thống kê</h2><select id="hist-month"  style="padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.4); background:rgba(0,0,0,0.1); color:white; font-weight:bold; outline:none; appearance:none; cursor:pointer;"><option value="" style="color:#333">Đang tải...</option></select></div></div><div style="padding:20px"><div style="display:flex;gap:15px;margin-bottom:15px"><div class="card-stat" style="flex:1;background:#ecfdf5;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#059669" id="st-single">0</div><div style="font-size:11px;font-weight:bold;color:#10b981">CA ĐƠN</div></div><div class="card-stat" style="flex:1;background:#fff7ed;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#ea580c" id="st-double">0</div><div style="font-size:11px;font-weight:bold;color:#f97316">CA ĐÔI</div></div></div><div data-click="assigned" style="background:#eef2ff;padding:12px;border-radius:12px;text-align:center;font-size:13px;color:#4f46e5;margin-bottom:15px;cursor:pointer;font-weight:bold;border:1px solid #c7d2fe;display:flex;align-items:center;justify-content:center;gap:5px"><i class="material-icons" style="font-size:16px">calendar_month</i> Xem lịch được phân công</div><div style="background:#f1f5f9;padding:10px;border-radius:12px;text-align:center;font-size:13px;color:#64748b;margin-bottom:20px">Tổng số ca đã hoàn thành: <b style="color:#333" id="st-total-done">0</b></div><h3 style="margin:0 0 15px 0;color:#334155">Nhật ký chấm công</h3><div id="hist-list"></div></div></div>
 
-<div id="sc-profile" class="screen"><div style="text-align:center;padding:50px 20px"><div style="position:relative;display:inline-block"><img id="pf-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 20px rgba(0,0,0,0.1);background:#e2e8f0"></div><h2 id="pf-name" style="margin:15px 0 5px 0;color:#1e293b">...</h2><div id="pf-code" style="color:#64748b;font-weight:500">...</div><div style="margin-top:40px;text-align:left"><div style="padding:15px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px rgba(0,0,0,0.05)"><i class="material-icons" style="color:#64748b">info</i> <span>Phiên bản: PWA v60.0 (Safe Offline)</span></div><button class="btn" style="background:#fee2e2;color:#ef4444;margin-top:20px" data-click="logout">Đăng xuất tài khoản</button></div></div></div>
+<div id="sc-profile" class="screen"><div style="text-align:center;padding:50px 20px"><div style="position:relative;display:inline-block"><img id="pf-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 20px rgba(0,0,0,0.1);background:#e2e8f0"></div><h2 id="pf-name" style="margin:15px 0 5px 0;color:#1e293b">...</h2><div id="pf-code" style="color:#64748b;font-weight:500">...</div><div style="margin-top:40px;text-align:left"><div style="padding:15px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px rgba(0,0,0,0.05)"><i class="material-icons" style="color:#64748b">info</i> <span>Phiên bản: PWA v72</span></div><button class="btn" style="background:#fee2e2;color:#ef4444;margin-top:20px" data-click="logout">Đăng xuất tài khoản</button></div></div></div>
 
 <div id="cam-screen" style="position:fixed; inset:0; background:black; z-index:99999; display:none; flex-direction:column;">
   <div style="position:absolute;top:clamp(48px,14vh,120px);left:16px;right:16px;max-width:420px;margin:0 auto;text-align:center;z-index:10;padding:20px;background:#172033;border-radius:16px;color:white">
@@ -2055,7 +2055,7 @@ function captureAttendanceGps(signal, onAccuracy) {
     const cancel = () => finish(new Error('Đã hủy lấy vị trí.'));
     const timeout = setTimeout(() => {
       if (observed === 1 && lastFix.accuracyM <= 20) {
-        finish(null, { ...lastFix, samples: 1 });
+        finish(null, { ...lastFix, samples: 1, readings: [lastFix] });
       } else if (Number.isFinite(bestAccuracyM) && bestAccuracyM > GPS_MAX_ACCURACY_M) {
         finish(new Error('Sai số tốt nhất vẫn là ±' + Math.ceil(bestAccuracyM) +
           ' m. ' + gpsPermissionHelp() + ' Sau đó đứng ở nơi thoáng trong khu vực chấm công và thử lại.'));
@@ -2093,7 +2093,7 @@ function captureAttendanceGps(signal, onAccuracy) {
         observed++;
         if (lastFix && gpsSeparationMeters(lastFix, fix) <= Math.max(lastFix.accuracyM, accuracyM)) {
           const preferred = lastFix.accuracyM < accuracyM ? lastFix : fix;
-          finish(null, { ...preferred, samples: 2 });
+          finish(null, { ...preferred, samples: 2, readings: [lastFix, fix] });
         }
         lastFix = fix;
       }, error => {
@@ -2104,6 +2104,14 @@ function captureAttendanceGps(signal, onAccuracy) {
       finish(new Error(gpsPermissionHelp()));
     }
   });
+}
+
+function isAttendanceGpsFresh(fix, now = Date.now()) {
+  const readings = fix?.readings;
+  const oldest = readings?.[0]?.capturedAtMs;
+  const newest = readings?.[readings.length - 1]?.capturedAtMs;
+  return Number.isSafeInteger(oldest) && Number.isSafeInteger(newest) &&
+    newest <= now && now - oldest < GPS_FIX_MAX_AGE_MS;
 }
 
 async function openCamUI() {
@@ -2155,7 +2163,7 @@ document.addEventListener('visibilitychange', () => {
 document.getElementById('gps-cancel').addEventListener('click', () => closeCam(false));
 document.getElementById('native-cam').addEventListener('change', processNativePhoto);
 document.getElementById('native-cam-button').addEventListener('click', () => {
-  if (!LOC || Date.now() - LOC.capturedAtMs >= GPS_FIX_MAX_AGE_MS) {
+  if (!isAttendanceGpsFresh(LOC)) {
     openCamUI();
     return;
   }
@@ -2231,7 +2239,7 @@ async function processNativePhoto(event) {
     try { URL.revokeObjectURL(imageUrl); } catch (error) {}
 
     await ensureOfflineStorageCapacity(compressed.bytes + 96 * 1024);
-    if (!fix || Date.now() - fix.capturedAtMs >= GPS_FIX_MAX_AGE_MS) {
+    if (!isAttendanceGpsFresh(fix)) {
       setLoaderText('Đang lấy lại GPS vì tọa độ trước khi chụp đã cũ…');
       fix = await captureAttendanceGps(new AbortController().signal);
     }
@@ -2251,7 +2259,7 @@ async function processNativePhoto(event) {
       loai: CUR_TYPE,
       lat: fix.lat,
       lng: fix.lng,
-      gpsFix: { accuracyM: fix.accuracyM, capturedAtMs: fix.capturedAtMs, samples: fix.samples },
+      gpsFix: { accuracyM: fix.accuracyM, capturedAtMs: fix.capturedAtMs, samples: fix.samples, readings: fix.readings },
       imgBase64: compressed.base64,
       imageBytes: compressed.bytes,
       locN: CUR_LOC,
@@ -2703,7 +2711,7 @@ if ("serviceWorker" in navigator) {
 
   window.addEventListener("load", async () => {
     try {
-      const registration = await navigator.serviceWorker.register("./service-worker.js?v=71", { updateViaCache: "none" });
+      const registration = await navigator.serviceWorker.register("./service-worker.js?v=72", { updateViaCache: "none" });
       let lastCheck = 0;
       function checkForUpdate() {
         if (document.hidden || !navigator.onLine || Date.now() - lastCheck < 60000) return;

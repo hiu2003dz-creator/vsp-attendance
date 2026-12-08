@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-XLl5Q4rN4ALegXgYQLPvapZMB1v60rGX4Xt3inWP6b8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-hPfEjAt8eXp0FIcgRmlsiDgC4y4F/xI0Glj7bqctH+Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
 <meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <script src="./firebase-config.js"></script>
@@ -350,7 +350,8 @@ input:focus,select:focus{outline:2px solid #4f46e5;outline-offset:2px}
   </div>
   
   <div id="tab-monitor" class="section">
-    <div class="top-bar"><div class="page-title">🔴 Giám sát hôm nay</div><button class="btn btn-ghost" data-click="monitor"><i class="material-icons">refresh</i> Tải lại</button></div>
+    <div class="top-bar"><div class="page-title">🔴 Giám sát chấm công</div><button class="btn btn-ghost" data-click="monitor"><i class="material-icons">refresh</i> Tải lại</button></div>
+    <div style="margin:0 0 16px"><label for="monitor-date" style="font-weight:600;margin-right:8px">Ngày đối soát</label><input id="monitor-date" type="date" class="inp-field" style="width:auto"></div>
     
     <div class="row-inputs" style="align-items: flex-start;">
         <div class="card col" style="border-top: 4px solid #10B981;">
@@ -823,15 +824,41 @@ function parseDate(d){try{var p=d.split('/');return new Date(p[2],p[1]-1,p[0]).g
 
 
 function monitorGps(row){
-    if (!row.mapUrl) return '';
-    return `<div style="font-size:12px;color:#475569"><a href="${row.mapUrl}" target="_blank" rel="noopener noreferrer">Xem điểm GPS trên Google Maps</a>${row.gpsLabel ? ' · ' + row.gpsLabel : ''}</div>`;
+    const gps=row.mapUrl
+      ? `<div style="font-size:12px;color:#475569"><a href="${row.mapUrl}" target="_blank" rel="noopener noreferrer">Xem điểm GPS trên Google Maps</a>${row.gpsLabel ? ' · ' + row.gpsLabel : ''}</div>`
+      : '';
+    const presence=row.inPersonConfirmed
+      ? '<span style="color:#166534">Đã xác nhận có mặt trực tiếp</span>'
+      : '<span style="color:#64748b">Chưa xác nhận có mặt</span>';
+    const button=row.eventId&&!row.inPersonConfirmed
+      ? ` <button type="button" class="btn btn-ghost" style="font-size:12px;padding:4px 8px" data-click="confirm-presence" data-id="${row.eventId}">Xác nhận trực tiếp</button>`
+      : '';
+    return gps+`<div style="font-size:12px;margin-top:3px">${presence}${button}</div>`;
+}
+
+async function confirmPresence(control){
+    const confirmed=confirm('Bạn đã đối chiếu trực tiếp sự có mặt của nhân viên cho lượt này? Việc xác nhận không sửa giờ chấm công.');
+    if(!confirmed)return;
+    control.disabled=true;
+    try{
+      await VSPAdmin.call('confirmAttendancePresence',[control.dataset.id]);
+      showToast('Đã lưu xác nhận có mặt.');
+      loadMonitor();
+    }catch(error){
+      showToast(error.message,'error');
+      control.disabled=false;
+    }
 }
 
 function loadMonitor(){
+    const dateInput=document.getElementById('monitor-date');
+    if(!dateInput.value)dateInput.value=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const date=dateInput.value;
     document.getElementById('monitor-in-list').innerHTML = '<div class="spinner"></div>';
     document.getElementById('monitor-out-list').innerHTML = '<div class="spinner"></div>';
     
     VSPAdmin.rpc.withSuccessHandler(d => {
+        if(dateInput.value!==date)return;
         
         var hIn = '';
         if(d.in.length == 0) hIn = '<div style="color:#999;font-style:italic">Chưa có ai vào ca.</div>';
@@ -864,7 +891,12 @@ function loadMonitor(){
         });
         document.getElementById('monitor-out-list').innerHTML = hOut;
 
-    }).getTodayMonitorData();
+    }).withFailureHandler(error => {
+        if(dateInput.value!==date)return;
+        document.getElementById('monitor-in-list').textContent='Không tải được lượt VÀO.';
+        document.getElementById('monitor-out-list').textContent='Không tải được lượt RA.';
+        showToast(error.message,'error');
+    }).getTodayMonitorData(date);
 }
 
 
@@ -1177,6 +1209,7 @@ document.getElementById('adm-p').addEventListener('keydown', handleAdminLoginKey
 document.getElementById('sch-mode').addEventListener('change', toggleMode);
 document.getElementById('sch-loc').addEventListener('change', () => checkLoc('sch'));
 document.getElementById('mst-loc').addEventListener('change', () => checkLoc('mst'));
+document.getElementById('monitor-date').addEventListener('change', loadMonitor);
 const adminClicks = new Map([
   ['login', doLogin], ['toggle-password', toggleAdminPassword], ['logout', logout],
   ['logs', loadLogs], ['save-settings', saveVSPSettings], ['add-staff', addStaff],
@@ -1185,6 +1218,7 @@ const adminClicks = new Map([
   ['save-master', saveMaster], ['find-teachers', findAvailableTeachers], ['add-draft', addDraft],
   ['clear-draft', clearDraft], ['export-draft', exportDraftToMain], ['export-report', doReport],
   ['monitor', loadMonitor], ['close-detail', () => { document.getElementById('detail-modal').style.display = 'none'; }],
+  ['confirm-presence', confirmPresence],
   ['toggle-accordion', control => toggleAcc(control.dataset.id)],
   ['delete-log', control => delLog(control.dataset.id, control.dataset.time)],
   ['view-work', control => viewWork(control.dataset.id, control.closest('tr').querySelector('td').textContent)],
