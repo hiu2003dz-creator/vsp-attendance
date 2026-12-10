@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-jbt8Po9wb5S5ZHmq3cr2Ie20GkP+W2aDFxHcso8Yess='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-jHcp+aZbKzMDq8MTfbDYc++U8rTF40c0pdHvElPZaD4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://i.postimg.cc; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://asia-southeast1-vsp-cham-cong.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com">
 <meta name="referrer" content="no-referrer">
 <base target="_top">
 <meta charset="utf-8">
@@ -125,19 +125,19 @@
 
 <div id="sc-history" class="screen"><div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Thống kê</h2><select id="hist-month"  style="padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.4); background:rgba(0,0,0,0.1); color:white; font-weight:bold; outline:none; appearance:none; cursor:pointer;"><option value="" style="color:#333">Đang tải...</option></select></div></div><div style="padding:20px"><div style="display:flex;gap:15px;margin-bottom:15px"><div class="card-stat" style="flex:1;background:#ecfdf5;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#059669" id="st-single">0</div><div style="font-size:11px;font-weight:bold;color:#10b981">CA ĐƠN</div></div><div class="card-stat" style="flex:1;background:#fff7ed;padding:15px;border-radius:16px;text-align:center;cursor:pointer"><div style="font-size:24px;font-weight:900;color:#ea580c" id="st-double">0</div><div style="font-size:11px;font-weight:bold;color:#f97316">CA ĐÔI</div></div></div><div data-click="assigned" style="background:#eef2ff;padding:12px;border-radius:12px;text-align:center;font-size:13px;color:#4f46e5;margin-bottom:15px;cursor:pointer;font-weight:bold;border:1px solid #c7d2fe;display:flex;align-items:center;justify-content:center;gap:5px"><i class="material-icons" style="font-size:16px">calendar_month</i> Xem lịch được phân công</div><div style="background:#f1f5f9;padding:10px;border-radius:12px;text-align:center;font-size:13px;color:#64748b;margin-bottom:20px">Tổng số ca đã hoàn thành: <b style="color:#333" id="st-total-done">0</b></div><h3 style="margin:0 0 15px 0;color:#334155">Nhật ký chấm công</h3><div id="hist-list"></div></div></div>
 
-<div id="sc-profile" class="screen"><div style="text-align:center;padding:50px 20px"><div style="position:relative;display:inline-block"><img id="pf-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 20px rgba(0,0,0,0.1);background:#e2e8f0"></div><h2 id="pf-name" style="margin:15px 0 5px 0;color:#1e293b">...</h2><div id="pf-code" style="color:#64748b;font-weight:500">...</div><div style="margin-top:40px;text-align:left"><div style="padding:15px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px rgba(0,0,0,0.05)"><i class="material-icons" style="color:#64748b">info</i> <span>Phiên bản: PWA v72</span></div><button class="btn" style="background:#fee2e2;color:#ef4444;margin-top:20px" data-click="logout">Đăng xuất tài khoản</button></div></div></div>
+<div id="sc-profile" class="screen"><div style="text-align:center;padding:50px 20px"><div style="position:relative;display:inline-block"><img id="pf-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 20px rgba(0,0,0,0.1);background:#e2e8f0"></div><h2 id="pf-name" style="margin:15px 0 5px 0;color:#1e293b">...</h2><div id="pf-code" style="color:#64748b;font-weight:500">...</div><div style="margin-top:40px;text-align:left"><div style="padding:15px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px rgba(0,0,0,0.05)"><i class="material-icons" style="color:#64748b">info</i> <span>Phiên bản: PWA v73</span></div><button class="btn" style="background:#fee2e2;color:#ef4444;margin-top:20px" data-click="logout">Đăng xuất tài khoản</button></div></div></div>
 
-<div id="cam-screen" style="position:fixed; inset:0; background:black; z-index:99999; display:none; flex-direction:column;">
-  <div style="position:absolute;top:clamp(48px,14vh,120px);left:16px;right:16px;max-width:420px;margin:0 auto;text-align:center;z-index:10;padding:20px;background:#172033;border-radius:16px;color:white">
+<div id="cam-screen" role="dialog" aria-modal="true" aria-labelledby="gps-txt" style="position:fixed; inset:0; background:black; z-index:99999; display:none; flex-direction:column; overflow-y:auto;">
+  <div style="width:calc(100% - 32px);max-width:420px;box-sizing:border-box;margin:clamp(32px,12vh,120px) auto 16px;text-align:center;padding:20px;background:#172033;border-radius:16px;color:white">
     <div id="gps-txt" role="status" style="font-size:18px;font-weight:700;line-height:1.4">Đang lấy vị trí…</div>
     <p id="gps-detail" style="font-size:14px;color:#e2e8f0;line-height:1.5;margin:8px 0 0"></p>
-    <button id="gps-retry" type="button" class="btn" style="display:none;width:auto;margin:16px auto 0">Thử định vị lại</button>
+    <p id="cam-photo-status" role="status" style="font-size:14px;color:#e2e8f0;line-height:1.5;margin:8px 0 0"></p>
+    <button id="native-cam-button" type="button" class="btn" style="width:auto;margin:16px auto 0">
+      <span id="cam-photo-label">Chụp ảnh chấm công</span>
+    </button>
+    <button id="gps-retry" type="button" class="btn" style="display:none;width:auto;margin:8px auto 0;background:#334155">Thử định vị lại</button>
+    <button id="gps-cancel" type="button" style="display:block;margin:12px auto 0;color:white;background:none;border:0;padding:10px;cursor:pointer">Quay lại</button>
   </div>
-  <video id="video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; background: #000; display:none;"></video>
-  <button id="gps-cancel" type="button" style="position:absolute;bottom:45px;left:30px;color:white;background:none;border:0;padding:12px;cursor:pointer">Hủy</button>
-  <button id="native-cam-button" type="button" aria-label="Chụp ảnh chấm công" style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:white;border:0;display:none;place-items:center;cursor:pointer">
-    <i class="material-icons" style="color:#4f46e5;font-size:30px">camera_alt</i>
-  </button>
 </div>
 
 <div id="detail-modal" style="display:none"><div class="modal-content"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px;margin-bottom:15px"><h3 id="dm-title" style="margin:0;color:#1e293b">Chi tiết</h3><button data-click="close-detail" style="border:none;background:none;font-size:24px;cursor:pointer">✕</button></div><div id="dm-content" style="max-height:400px;overflow-y:auto">Đang tải...</div></div></div>
@@ -174,7 +174,7 @@ async function callAPI(action, payload = {}) {
   return window.VSPFirebase.call(action, payload);
 }
 
-var USER=null, LOC=null, CUR_CA='', CUR_LOC='', CUR_TIME='', CUR_END='', CUR_TYPE='', CUR_NOTE='', CUR_DATE='', MODE='CHECKIN';
+var USER=null, CUR_CA='', CUR_LOC='', CUR_TIME='', CUR_END='', CUR_TYPE='', CUR_NOTE='', CUR_DATE='', MODE='CHECKIN';
 var CUR_KEY = '';
 var IS_SUBMITTING = false;
 var LOAD_SEQ = 0;
@@ -2020,12 +2020,13 @@ function promptFreeNote() {
 
 const GPS_MAX_ACCURACY_M = 50;
 const GPS_FIX_MAX_AGE_MS = 45000;
-let activeGpsCapture = null;
+let activeAttendanceCapture = null;
+let photoPickerCapture = null;
 
 function gpsPermissionHelp() {
   const apple = /iPhone|iPad|iPod/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (apple) return 'Trên iPhone/iPad: vào Cài đặt → Quyền riêng tư & Bảo mật → Dịch vụ định vị. Chọn Trang web Safari hoặc ứng dụng/trình duyệt đang dùng, rồi bật Vị trí chính xác.';
+  if (apple) return 'Trên iPhone/iPad, trong Safari chọn Cài đặt trang web → Vị trí → Cho phép. Kiểm tra thêm Cài đặt iPhone → Quyền riêng tư & Bảo mật → Dịch vụ định vị: cho phép vị trí khi sử dụng và bật Vị trí chính xác cho Safari hoặc app đang dùng.';
   if (/Android/i.test(navigator.userAgent)) {
     return 'Trên Android: bật Vị trí, cấp quyền Vị trí chính xác cho Chrome hoặc trình duyệt đang dùng, rồi cho phép vị trí của trang web.';
   }
@@ -2044,11 +2045,17 @@ function captureAttendanceGps(signal, onAccuracy) {
   if (!window.isSecureContext || !navigator.geolocation) {
     return Promise.reject(new Error('Không thể lấy vị trí ở đây. Hãy mở ứng dụng qua HTTPS trong Safari hoặc Chrome.'));
   }
+  const pagePolicy = document.permissionsPolicy || document.featurePolicy;
+  if (pagePolicy?.allowsFeature?.('geolocation') === false) {
+    return Promise.reject(new Error('Trang đang mở không được phép dùng định vị. Hãy mở link chấm công trực tiếp trong Safari hoặc Chrome.'));
+  }
   return new Promise((resolve, reject) => {
     const geolocation = navigator.geolocation;
     const startedAt = Date.now();
+    const options = { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 };
     let watchId;
     let ended = false;
+    let singleRequested = false;
     let observed = 0;
     let lastFix = null;
     let bestAccuracyM = Infinity;
@@ -2059,8 +2066,10 @@ function captureAttendanceGps(signal, onAccuracy) {
       } else if (Number.isFinite(bestAccuracyM) && bestAccuracyM > GPS_MAX_ACCURACY_M) {
         finish(new Error('Sai số tốt nhất vẫn là ±' + Math.ceil(bestAccuracyM) +
           ' m. ' + gpsPermissionHelp() + ' Sau đó đứng ở nơi thoáng trong khu vực chấm công và thử lại.'));
-      } else {
+      } else if (Number.isFinite(bestAccuracyM)) {
         finish(new Error('GPS chưa đủ ổn định. Đứng ở nơi thoáng trong khu vực chấm công rồi thử lại. ' + gpsPermissionHelp()));
+      } else {
+        finish(new Error('Chưa nhận được tọa độ GPS. Kiểm tra Dịch vụ định vị, đứng ở nơi thoáng rồi thử lại.'));
       }
     }, 18000);
 
@@ -2074,34 +2083,50 @@ function captureAttendanceGps(signal, onAccuracy) {
       else resolve(fix);
     }
 
+    function acceptPosition(position) {
+      if (ended) return;
+      const { latitude: lat, longitude: lng, accuracy: accuracyM } = position.coords;
+      const capturedAtMs = Math.floor(position.timestamp);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 ||
+          (lat === 0 && lng === 0) || !Number.isFinite(accuracyM) || accuracyM <= 0 ||
+          !Number.isSafeInteger(capturedAtMs) || capturedAtMs < startedAt - 2000 || capturedAtMs > Date.now()) return;
+      if (accuracyM < bestAccuracyM) {
+        bestAccuracyM = accuracyM;
+        onAccuracy?.(accuracyM);
+      }
+      if (accuracyM > GPS_MAX_ACCURACY_M || (lastFix && capturedAtMs <= lastFix.capturedAtMs)) return;
+      const fix = { lat, lng, accuracyM, capturedAtMs };
+      observed++;
+      if (lastFix && gpsSeparationMeters(lastFix, fix) <= Math.max(lastFix.accuracyM, accuracyM)) {
+        const preferred = lastFix.accuracyM < accuracyM ? lastFix : fix;
+        finish(null, { ...preferred, samples: 2, readings: [lastFix, fix] });
+      }
+      lastFix = fix;
+    }
+
+    function handleLocationError(error) {
+      if (ended) return;
+      if (error?.code === 1 || error?.name === 'SecurityError' || error?.name === 'NotAllowedError') {
+        finish(Object.assign(new Error(gpsPermissionHelp()), { code: 'GPS_PERMISSION_DENIED' }));
+        return;
+      }
+      if (singleRequested || typeof geolocation.getCurrentPosition !== 'function') return;
+      // Thử lấy trực tiếp một mẫu nếu trình duyệt không duy trì được watchPosition.
+      singleRequested = true;
+      try {
+        geolocation.getCurrentPosition(acceptPosition, handleLocationError, options);
+      } catch (fallbackError) {
+        handleLocationError(fallbackError);
+      }
+    }
+
     if (signal.aborted) return cancel();
     signal.addEventListener('abort', cancel, { once: true });
     try {
-      watchId = geolocation.watchPosition(position => {
-        if (ended) return;
-        const { latitude: lat, longitude: lng, accuracy: accuracyM } = position.coords;
-        const capturedAtMs = Math.floor(position.timestamp);
-        if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 ||
-            (lat === 0 && lng === 0) || !Number.isFinite(accuracyM) || accuracyM <= 0 ||
-            !Number.isSafeInteger(capturedAtMs) || capturedAtMs < startedAt - 2000 || capturedAtMs > Date.now()) return;
-        if (accuracyM < bestAccuracyM) {
-          bestAccuracyM = accuracyM;
-          onAccuracy?.(accuracyM);
-        }
-        if (accuracyM > GPS_MAX_ACCURACY_M || (lastFix && capturedAtMs <= lastFix.capturedAtMs)) return;
-        const fix = { lat, lng, accuracyM, capturedAtMs };
-        observed++;
-        if (lastFix && gpsSeparationMeters(lastFix, fix) <= Math.max(lastFix.accuracyM, accuracyM)) {
-          const preferred = lastFix.accuracyM < accuracyM ? lastFix : fix;
-          finish(null, { ...preferred, samples: 2, readings: [lastFix, fix] });
-        }
-        lastFix = fix;
-      }, error => {
-        if (error.code === 1) finish(new Error(gpsPermissionHelp()));
-      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+      watchId = geolocation.watchPosition(acceptPosition, handleLocationError, options);
       if (ended) geolocation.clearWatch(watchId);
-    } catch {
-      finish(new Error(gpsPermissionHelp()));
+    } catch (error) {
+      handleLocationError(error);
     }
   });
 }
@@ -2114,92 +2139,136 @@ function isAttendanceGpsFresh(fix, now = Date.now()) {
     newest <= now && now - oldest < GPS_FIX_MAX_AGE_MS;
 }
 
-async function openCamUI() {
-  activeGpsCapture?.abort();
-  const capture = new AbortController();
-  activeGpsCapture = capture;
-  LOC = null;
-  const gpsTxt = document.getElementById('gps-txt');
-  const detail = document.getElementById('gps-detail');
-  const retryButton = document.getElementById('gps-retry');
-  const cameraButton = document.getElementById('native-cam-button');
-  document.getElementById('cam-screen').style.display = 'flex';
-  cameraButton.style.display = 'none';
-  retryButton.style.display = 'none';
-  gpsTxt.textContent = 'Đang lấy vị trí…';
-  detail.textContent = 'Có thể mất vài giây. Nút chụp ảnh sẽ hiện khi vị trí đủ tin cậy.';
+function showAttendanceGpsStatus(title, detail, retry = false) {
+  document.getElementById('gps-txt').textContent = title;
+  document.getElementById('gps-detail').textContent = detail;
+  document.getElementById('gps-retry').style.display = retry ? 'block' : 'none';
+}
+
+function setAttendancePhotoStatus(message, hasPhoto = false) {
+  document.getElementById('cam-photo-status').textContent = message;
+  document.getElementById('cam-photo-label').textContent = hasPhoto ? 'Chụp lại ảnh' : 'Chụp ảnh chấm công';
+}
+
+async function requestAttendanceGps(capture) {
+  if (!capture || activeAttendanceCapture !== capture) return;
+  capture.gpsController?.abort();
+  const controller = new AbortController();
+  capture.gpsController = controller;
+  capture.fix = null;
+  showAttendanceGpsStatus('Đang lấy vị trí…', 'Có thể chụp ảnh trong lúc chờ. Chỉ ghi công khi vị trí hợp lệ.');
   try {
-    const fix = await captureAttendanceGps(capture.signal, accuracy => {
+    const fix = await captureAttendanceGps(controller.signal, accuracy => {
       const estimate = 'Sai số ước tính ±' + Math.ceil(accuracy) + ' m.';
       if (accuracy > GPS_MAX_ACCURACY_M) {
-        gpsTxt.textContent = 'GPS chưa đủ chính xác';
-        detail.textContent = estimate + ' ' + gpsPermissionHelp() + ' Bạn có thể thử lại ở chỗ thoáng trong khu vực chấm công.';
-        retryButton.style.display = 'block';
+        showAttendanceGpsStatus('GPS chưa đủ chính xác',
+          estimate + ' Hãy bật Vị trí chính xác và thử ở chỗ thoáng trong khu vực chấm công.', true);
       } else {
-        gpsTxt.textContent = 'Đang kiểm tra vị trí…';
-        detail.textContent = estimate;
-        retryButton.style.display = 'none';
+        showAttendanceGpsStatus('Đang kiểm tra vị trí…', estimate);
       }
     });
-    if (activeGpsCapture !== capture) return;
-    LOC = fix;
-    gpsTxt.textContent = 'Đã lấy được vị trí';
-    detail.textContent = 'Sai số ước tính ±' + Math.ceil(fix.accuracyM) + ' m. Hãy chụp ảnh để hoàn tất.';
-    retryButton.style.display = 'none';
-    cameraButton.style.display = 'grid';
+    if (activeAttendanceCapture !== capture || capture.gpsController !== controller) return;
+    if (!isAttendanceGpsFresh(fix)) {
+      showAttendanceGpsStatus('Vị trí đã cũ', 'Hãy thử định vị lại trước khi ghi công.', true);
+      return;
+    }
+    capture.fix = fix;
+    if (!completeAttendanceCapture(capture)) {
+      showAttendanceGpsStatus('Đã lấy được vị trí', 'Sai số ước tính ±' + Math.ceil(fix.accuracyM) + ' m. Hãy chụp ảnh để hoàn tất.');
+    }
   } catch (error) {
-    if (activeGpsCapture !== capture) return;
-    gpsTxt.textContent = 'Chưa thể xác nhận vị trí';
-    detail.textContent = error.message;
-    retryButton.style.display = 'block';
+    if (activeAttendanceCapture !== capture || capture.gpsController !== controller) return;
+    const title = error.code === 'GPS_PERMISSION_DENIED' ? 'Chưa được cấp quyền vị trí' : 'Chưa thể xác nhận vị trí';
+    showAttendanceGpsStatus(title, error.message, true);
+  } finally {
+    if (capture.gpsController === controller) capture.gpsController = null;
   }
 }
 
-document.getElementById('gps-retry').addEventListener('click', openCamUI);
+function openCamUI() {
+  const capture = { employee: USER, photo: null, fix: null, gpsController: null, photoTimer: null };
+  activeAttendanceCapture = capture;
+  setAttendancePhotoStatus('');
+  document.getElementById('cam-screen').style.display = 'flex';
+  requestAttendanceGps(capture);
+}
+
+function completeAttendanceCapture(capture) {
+  if (activeAttendanceCapture !== capture || !capture.photo) return false;
+  const now = Date.now();
+  if (now < capture.photo.atMs || now - capture.photo.atMs >= GPS_FIX_MAX_AGE_MS) {
+    capture.photo = null;
+    clearTimeout(capture.photoTimer);
+    setAttendancePhotoStatus('Ảnh chờ đã hết hạn. Hãy chụp lại ảnh.');
+    return false;
+  }
+  if (!isAttendanceGpsFresh(capture.fix, now)) return false;
+  const { photo, fix, employee } = capture;
+  closeCam(true);
+  saveAttendancePhoto(photo.file, fix, employee, now);
+  return true;
+}
+
+function receiveAttendancePhoto(event) {
+  const capture = photoPickerCapture;
+  photoPickerCapture = null;
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file || !capture || activeAttendanceCapture !== capture) return;
+
+  const photo = { file, atMs: Date.now() };
+  capture.photo = photo;
+  setAttendancePhotoStatus('Đã có ảnh. Lượt công chưa được ghi cho đến khi vị trí hợp lệ.', true);
+  if (completeAttendanceCapture(capture)) return;
+
+  capture.photoTimer = setTimeout(() => {
+    if (activeAttendanceCapture !== capture || capture.photo !== photo) return;
+    capture.photo = null;
+    setAttendancePhotoStatus('Ảnh chờ đã hết hạn. Hãy chụp lại ảnh.');
+  }, GPS_FIX_MAX_AGE_MS);
+  if (!capture.gpsController) requestAttendanceGps(capture);
+}
+
+const attendanceCameraInput = document.getElementById('native-cam');
+document.getElementById('gps-retry').addEventListener('click', () => requestAttendanceGps(activeAttendanceCapture));
 document.addEventListener('visibilitychange', () => {
   // Nếu vừa đổi quyền định vị trong Cài đặt, thử lại mà không mất ca đang chọn.
-  if (!document.hidden && activeGpsCapture && !LOC) openCamUI();
+  const capture = activeAttendanceCapture;
+  if (!document.hidden && capture && !capture.gpsController && !isAttendanceGpsFresh(capture.fix)) {
+    requestAttendanceGps(capture);
+  }
 });
 document.getElementById('gps-cancel').addEventListener('click', () => closeCam(false));
-document.getElementById('native-cam').addEventListener('change', processNativePhoto);
+attendanceCameraInput.addEventListener('change', receiveAttendancePhoto);
+attendanceCameraInput.addEventListener('cancel', () => { photoPickerCapture = null; });
 document.getElementById('native-cam-button').addEventListener('click', () => {
-  if (!isAttendanceGpsFresh(LOC)) {
-    openCamUI();
-    return;
-  }
-  document.getElementById('native-cam').click();
+  const capture = activeAttendanceCapture;
+  if (!capture) return;
+  clearTimeout(capture.photoTimer);
+  capture.photo = null;
+  setAttendancePhotoStatus('');
+  photoPickerCapture = capture;
+  attendanceCameraInput.value = '';
+  // Mở camera trực tiếp trong thao tác bấm, không chờ định vị.
+  attendanceCameraInput.click();
 });
 
 function closeCam(keepLocked) {
-  activeGpsCapture?.abort();
-  activeGpsCapture = null;
-  LOC = null;
+  const capture = activeAttendanceCapture;
+  activeAttendanceCapture = null;
+  photoPickerCapture = null;
+  clearTimeout(capture?.photoTimer);
+  capture?.gpsController?.abort();
   document.getElementById("cam-screen").style.display = "none";
 
-  /*
-   * keepLocked = true: đã có ảnh và đang xử lý/gửi dữ liệu.
-   * Không truyền hoặc false: người dùng bấm Hủy hoặc GPS bị lỗi.
-   */
+  // Giữ khóa thao tác cho đến khi ảnh và GPS hợp lệ được lưu xuống hàng đợi.
   if (!keepLocked) {
     IS_SUBMITTING = false;
     unlockCurrentActionBox();
   }
 }
 
-// QUY TRÌNH CHẤM CÔNG: ĐỒNG BỘ UI & XỬ LÝ MẠNG YẾU
-// QUY TRÌNH CHẤM CÔNG: ĐỒNG BỘ UI & XỬ LÝ MẠNG YẾU (ĐÃ FIX LỖI KHỰNG VÀ THÊM HIỆU ỨNG MƯỢT)
-// QUY TRÌNH CHẤM CÔNG: ĐỒNG BỘ UI & XỬ LÝ MẠNG YẾU (ĐÃ FIX CRASH KẸT MÀN HÌNH)
-async function processNativePhoto(event) {
-  var file = event.target.files && event.target.files[0];
-  if (!file) {
-    closeCam(false);
-    event.target.value = "";
-    return;
-  }
-
-  let fix = LOC;
-  const employee = USER;
-  closeCam(true);
+async function saveAttendancePhoto(file, fix, employee, exactTime) {
   var loader = document.getElementById("smooth-loader");
   if (loader) {
     loader.style.display = "flex";
@@ -2239,14 +2308,9 @@ async function processNativePhoto(event) {
     try { URL.revokeObjectURL(imageUrl); } catch (error) {}
 
     await ensureOfflineStorageCapacity(compressed.bytes + 96 * 1024);
-    if (!isAttendanceGpsFresh(fix)) {
-      setLoaderText('Đang lấy lại GPS vì tọa độ trước khi chụp đã cũ…');
-      fix = await captureAttendanceGps(new AbortController().signal);
-    }
     if (!employee || USER !== employee) throw new Error('Tài khoản đã thay đổi. Hãy chấm lại.');
     lockCurrentActionBox(CUR_TYPE === "VÀO" ? "Đang vào ca..." : "Đang ra ca...");
 
-    var exactTime = Date.now();
     var actionTimeText = formatVNTimeFromValue(exactTime);
     var actionDateText = formatVNDateFromValue(exactTime);
     var shiftDateText = normalizeShiftDate(CUR_DATE, exactTime);
@@ -2304,8 +2368,6 @@ async function processNativePhoto(event) {
     showToast("❌ " + (error.message || "Chưa lưu được dữ liệu. Vui lòng thử lại."));
     OFFLINE_HEALTH_CACHE = null;
     updateOfflineReadiness(true);
-  } finally {
-    event.target.value = "";
   }
 }
                    
@@ -2711,7 +2773,7 @@ if ("serviceWorker" in navigator) {
 
   window.addEventListener("load", async () => {
     try {
-      const registration = await navigator.serviceWorker.register("./service-worker.js?v=72", { updateViaCache: "none" });
+      const registration = await navigator.serviceWorker.register("./service-worker.js?v=73", { updateViaCache: "none" });
       let lastCheck = 0;
       function checkForUpdate() {
         if (document.hidden || !navigator.onLine || Date.now() - lastCheck < 60000) return;
